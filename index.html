@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Northbridge Learning Console</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; }
+  .animate-spin { animation: spin 1s linear infinite; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>window.__DEFAULT_LMS_DATA__ = {"employees": [{"Employee_ID": "E-1001", "Name": "Nathan Boucher", "Email": "nathan.boucher@northbridge.ca", "Job_Title": "Chief Executive Officer", "Department": "Executive Office", "Manager_ID": "", "Status": "Active", "Type": "Full-Time", "Start_Date": "2017-09-26"}, {"Employee_ID": "E-1002", "Name": "Antoine Ferreira", "Email": "antoine.ferreira@northbridge.ca", "Job_Title": "Chief Human Resources Officer", "Department": "HR", "Manager_ID": "E-1001", "Status": "Active", "Type": "Full-Time", "Start_Date": "2014-10-24"}, {"Employee_ID": "E-1003", "Name": "Karina Bouchard", "Email": "karina.bouchard@northbridge.ca", "Job_Title": "Chief Financial Officer", "Department": "Finance", "Manager_ID": "E-1001", "Status": "Active", "Type": "Full-Time", "Start_Date": "2014-08-11"}, {"Employee_ID": "E-1004", "Name": "Malik Saunders", "Email": "malik.saunders@northbridge.ca", "Job_Title": "Chief Information Officer", "Department": "IT", "Manager_ID": "E-1001", "Status": "Active", "Type": "Full-Time", "Start_Date": "2018-10-01"}, {"Employee_ID": "E-1005", "Name": "Manon Cormier", "Email": "manon.cormier@northbridge.ca", "Job_Title": "Vice President, Operations", "Department": "Operations", "Manager_ID": "E-1001", "Status": "Active", "Type": "Full-Time", "Start_Date": "2014-09-08"}, {"Employee_ID": "E-1006", "Name": "Paige Gauthier", "Email": "paige.gauthier@northbridge.ca", "Job_Title": "Vice President, Sales", "Department": "Sales", "Manager_ID": "E-1001", "Status": "Active", "Type": "Full-Time", "Start_Date": "2018-05-16"}, {"Employee_ID": "E-1007", "Name": "Fatima Coulombe", "Email": "fatima.coulombe@northbridge.ca", "Job_Title": "Director, Human Resources", "Department": "HR", "Manager_ID": "E-1002", "Status": "Active", "Type": "Full-Time", "Start_Date": "2014-04-14"}, {"Employee_ID": "E-1008", "Name": "Danielle Kingsley", "Email": "danielle.kingsley@northbridge.ca", "Job_Title": "Human Resources Manager", "Department": "HR", "Manager_ID": "E-1007", "Status": "Active", "Type": "Full-Time", "Start_Date": "2019-10-24"}, {"Employee_ID": "E-1009", "Name": "Patrick Kingsley", "Email": "patrick.kingsley@northbridge.ca", "Job_Title": "HR Business Partner", "Department": "HR", "Manager_ID": "E-1008", "Status": "Active", "Type": "Full-Time", "Start_Date": "2026-01-19"}, {"Employee_ID": "E-1010", "Name": "Naomi Blanchard", "Email": "naomi.blanchard@northbridge.ca", "Job_Title": "HR Business Partner", "Department": "HR", "Manager_ID": "E-1008", "Status": "Active", "Type": "Contract", "Start_Date": "2016-01-08"}, {"Employee_ID": "E-1011", "Name": "Adrien Grewal", "Email": "adrien.grewal@northbridge.ca", "Job_Title": "HR Generalist", "Department": "HR", "Manager_ID": "E-1008", "Status": "Active", "Type": "Full-Time", "Start_Date": "2021-06-23"}, {"Employee_ID": "E-1012", "Name": "Erin Ibrahim", "Email": "erin.ibrahim@northbridge.ca", "Job_Title": "HRIS Analyst", "Department": "HR", "Manager_ID": "E-1007", "Status": "Active", "Type": "Full-Time", "Start_Date": "2022-10-17"}, {"Employee_ID": "E-1013", "Name": "Devon Hebert", "Email": "devon.hebert@northbridge.ca", "Job_Title": "Senior HRIS Analyst", "Department": "HR", "Manager_ID": "E-1007", "Status": "Active", "Type": "Part-Time", "Start_Date": "2018-11-19"}, {"Employee_ID": "E-1014", "Name": "Mallory Emerson", "Email": "mallory.emerson@northbridge.ca", "Job_Title": "Total Rewards Specialist", "Department": "HR", "Manager_ID": "E-1007", "Status": "Active", "Type": "Full-Time", "Start_Date": "2020-01-13"}, {"Employee_ID": "E-1015", "Name": "Colin Singh", "Email": "colin.singh@northbridge.ca", "Job_Title": "HR Coordinator", "Department": "HR", "Manager_ID": "E-1008", "Status": "Active", "Type": "Part-Time", "Start_Date": "2024-08-05"}, {"Employee_ID": "E-1016", "Name": "Braden Bhatti", "Email": "braden.bhatti@northbridge.ca", "Job_Title": "Employee Relations Specialist", "Department": "HR", "Manager_ID": "E-1008", "Status": "Active", "Type": "Full-Time", "Start_Date": "2024-02-12"}, {"Employee_ID": "E-1017", "Name": "Connor Singh", "Email": "connor.singh@northbridge.ca", "Job_Title": "Occupational Health & Safety Advisor", "Department": "HR", "Manager_ID": "E-1007", "Status": "Active", "Type": "Full-Time", "Start_Date": "2024-03-04"}, {"Employee_ID": "E-1018", "Name": "Marcus O'Brien", "Email": "marcus.obrien@northbridge.ca", "Job_Title": "Director, Talent Acquisition", "Department": "Talent Acquisition", "Manager_ID": "E-1002", "Status": "Active", "Type": "Full-Time", "Start_Date": "2020-03-09"}, {"Employee_ID": "E-1019", "Name": "Jasper Thivierge", "Email": "jasper.thivierge@northbridge.ca", "Job_Title": "Talent Acquisition Manager", "Department": "Talent Acquisition", "Manager_ID": "E-1018", "Status": "Active", "Type": "Full-Time", "Start_Date": "2021-09-13"}, {"Employee_ID": "E-1020", "Name": "Veronica Ellsworth", "Email": "veronica.ellsworth@northbridge.ca", "Job_Title": "Senior Recruiter", "Department": "Talent Acquisition", "Manager_ID": "E-1019", "Status": "Active", "Type": "Full-Time", "Start_Date": "2022-12-19"}, {"Employee_ID": "E-1021", "Name": "Karina Montgomery", "Email": "karina.montgomery@northbridge.ca", "Job_Title": "Recruiter", "Department": "Talent Acquisition", "Manager_ID": "E-1019", "Status": "Active", "Type": "Contract", "Start_Date": "2026-03-30"}, {"Employee_ID": "E-1022", "Name": "Julien Caron", "Email": "julien.caron@northbridge.ca", "Job_Title": "Technical Recruiter", "Department": "Talent Acquisition", "Manager_ID": "E-1019", "Status": "Active", "Type": "Part-Time", "Start_Date": "2020-04-27"}, {"Employee_ID": "E-1023", "Name": "Amrit Ouellette", "Email": "amrit.ouellette@northbridge.ca", "Job_Title": "Recruitment Coordinator", "Department": "Talent Acquisition", "Manager_ID": "E-1019", "Status": "Active", "Type": "Full-Time", "Start_Date": "2022-11-15"}, {"Employee_ID": "E-1024", "Name": "Anika Whitfield", "Email": "anika.whitfield@northbridge.ca", "Job_Title": "Director, Learning & Development", "Department": "Learning & Development", "Manager_ID": "E-1002", "Status": "Active", "Type": "Full-Time", "Start_Date": "2013-06-10"}, {"Employee_ID": "E-1025", "Name": "Tanvir Charbonneau", "Email": "tanvir.charbonneau@northbridge.ca", "Job_Title": "Learning Program Manager", "Department": "Learning & Development", "Manager_ID": "E-1024", "Status": "Active", "Type": "Full-Time", "Start_Date": "2025-01-20"}, {"Employee_ID": "E-1026", "Name": "Jordan Chartrand", "Email": "jordan.chartrand@northbridge.ca", "Job_Title": "Instructional Designer", "Department": "Learning & Development", "Manager_ID": "E-1025", "Status": "Active", "Type": "Full-Time", "Start_Date": "2026-04-13"}, {"Employee_ID": "E-1027", "Name": "Genevieve Zielinski", "Email": "genevieve.zielinski@northbridge.ca", "Job_Title": "Corporate Trainer", "Department": "Learning & Development", "Manager_ID": "E-1025", "Status": "Active", "Type": "Full-Time", "Start_Date": "2022-06-06"}, {"Employee_ID": "E-1028", "Name": "R\u00e9mi Nadeau", "Email": "remi.nadeau@northbridge.ca", "Job_Title": "LMS Administrator", "Department": "Learning & Development", "Manager_ID": "E-1025", "Status": "Active", "Type": "Contract", "Start_Date": "2017-02-14"}, {"Employee_ID": "E-1029", "Name": "Hassan Rousseau", "Email": "hassan.rousseau@northbridge.ca", "Job_Title": "Learning Experience Coordinator", "Department": "Learning & Development", "Manager_ID": "E-1025", "Status": "Active", "Type": "Full-Time", "Start_Date": "2022-07-06"}, {"Employee_ID": "E-1030", "Name": "Karina Kirkland", "Email": "karina.kirkland@northbridge.ca", "Job_Title": "Director, Payroll", "Department": "Payroll", "Manager_ID": "E-1003", "Status": "Active", "Type": "Full-Time", "Start_Date": "2020-03-19"}, {"Employee_ID": "E-1031", "Name": "Carlos Saunders", "Email": "carlos.saunders@northbridge.ca", "Job_Title": "Payroll Manager", "Department": "Payroll", "Manager_ID": "E-1030", "Status": "Active", "Type": "Full-Time", "Start_Date": "2024-12-09"}, {"Employee_ID": "E-1032", "Name": "Mei Lam", "Email": "mei.lam@northbridge.ca", "Job_Title": "Senior Payroll Specialist", "Department": "Payroll", "Manager_ID": "E-1031", "Status": "Active", "Type": "Full-Time", "Start_Date": "2025-07-21"}, {"Employee_ID": "E-1033", "Name": "Anika Mercier", "Email": "anika.mercier@northbridge.ca", "Job_Title": "Payroll Specialist", "Department": "Payroll", "Manager_ID": "E-1031", "Status": "Active", "Type": "Full-Time", "Start_Date": "2026-04-13"}, {"Employee_ID": "E-1034", "Name": "Noah MacDonald", "Email": "noah.macdonald@northbridge.ca", "Job_Title": "Payroll Administrator", "Department": "Payroll", "Manager_ID": "E-1031", "Status": "Active", "Type": "Temporary", "Start_Date": "2022-08-01"}, {"Employee_ID": "E-1035", "Name": "Brianne Landry", "Email": "brianne.landry@northbridge.ca", "Job_Title": "Payroll Analyst", "Department": "Payroll", "Manager_ID": "E-1031", "Status": "Active", "Type": "Full-Time", "Start_Date": "2018-07-27"}, {"Employee_ID": "E-1036", "Name": "Heather Patel", "Email": "heather.patel@northbridge.ca", "Job_Title": "Director, Finance", "Department": "Finance", "Manager_ID": "E-1003", "Status": "Active", "Type": "Full-Time", "Start_Date": "2019-07-15"}, {"Employee_ID": "E-1037", "Name": "Jenna Bisson", "Email": "jenna.bisson@northbridge.ca", "Job_Title": "Controller", "Department": "Finance", "Manager_ID": "E-1036", "Status": "Active", "Type": "Full-Time", "Start_Date": "2013-03-12"}, {"Employee_ID": "E-1038", "Name": "Yusuf Mahoney", "Email": "yusuf.mahoney@northbridge.ca", "Job_Title": "Senior Financial Analyst", "Department": "Finance", "Manager_ID": "E-1037", "Status": "Active", "Type": "Temporary", "Start_Date": "2017-03-06"}, {"Employee_ID": "E-1039", "Name": "Tyler Charbonneau", "Email": "tyler.charbonneau@northbridge.ca", "Job_Title": "Financial Analyst", "Department": "Finance", "Manager_ID": "E-1037", "Status": "Active", "Type": "Full-Time", "Start_Date": "2026-05-11"}, {"Employee_ID": "E-1040", "Name": "Genevieve Bouchard", "Email": "genevieve.bouchard@northbridge.ca", "Job_Title": "Accountant", "Department": "Finance", "Manager_ID": "E-1037", "Status": "Active", "Type": "Full-Time", "Start_Date": "2021-06-21"}, {"Employee_ID": "E-1041", "Name": "Megan Stanfield", "Email": "megan.stanfield@northbridge.ca", "Job_Title": "Procurement Specialist", "Department": "Finance", "Manager_ID": "E-1036", "Status": "Active", "Type": "Full-Time", "Start_Date": "2019-05-09"}, {"Employee_ID": "E-1042", "Name": "Camille Delaney", "Email": "camille.delaney@northbridge.ca", "Job_Title": "Director, Information Technology", "Department": "IT", "Manager_ID": "E-1004", "Status": "Active", "Type": "Full-Time", "Start_Date": "2014-07-08"}, {"Employee_ID": "E-1043", "Name": "Bethany Fillion", "Email": "bethany.fillion@northbridge.ca", "Job_Title": "IT Manager", "Department": "IT", "Manager_ID": "E-1042", "Status": "Active", "Type": "Full-Time", "Start_Date": "2023-12-08"}, {"Employee_ID": "E-1044", "Name": "Dylan MacDonald", "Email": "dylan.macdonald@northbridge.ca", "Job_Title": "Systems Administrator", "Department": "IT", "Manager_ID": "E-1043", "Status": "Active", "Type": "Full-Time", "Start_Date": "2015-07-06"}, {"Employee_ID": "E-1045", "Name": "Malik Okafor", "Email": "malik.okafor@northbridge.ca", "Job_Title": "Network Administrator", "Department": "IT", "Manager_ID": "E-1043", "Status": "Active", "Type": "Full-Time", "Start_Date": "2024-11-13"}, {"Employee_ID": "E-1046", "Name": "Braden Bouchard", "Email": "braden.bouchard@northbridge.ca", "Job_Title": "Software Developer", "Department": "IT", "Manager_ID": "E-1043", "Status": "Active", "Type": "Full-Time", "Start_Date": "2026-01-26"}, {"Employee_ID": "E-1047", "Name": "Anika Fraser", "Email": "anika.fraser@northbridge.ca", "Job_Title": "Senior Software Developer", "Department": "IT", "Manager_ID": "E-1043", "Status": "Active", "Type": "Full-Time", "Start_Date": "2015-05-27"}, {"Employee_ID": "E-1048", "Name": "Sanjay Sinclair", "Email": "sanjay.sinclair@northbridge.ca", "Job_Title": "Data Analyst", "Department": "IT", "Manager_ID": "E-1042", "Status": "Active", "Type": "Full-Time", "Start_Date": "2017-05-30"}, {"Employee_ID": "E-1049", "Name": "Liam Morneau", "Email": "liam.morneau@northbridge.ca", "Job_Title": "Cybersecurity Analyst", "Department": "IT", "Manager_ID": "E-1042", "Status": "Active", "Type": "Full-Time", "Start_Date": "2019-12-11"}, {"Employee_ID": "E-1050", "Name": "Franco Kirkland", "Email": "franco.kirkland@northbridge.ca", "Job_Title": "SAP SuccessFactors Consultant", "Department": "IT", "Manager_ID": "E-1042", "Status": "Active", "Type": "Full-Time", "Start_Date": "2022-06-29"}, {"Employee_ID": "E-1051", "Name": "Patrick Sharma", "Email": "patrick.sharma@northbridge.ca", "Job_Title": "Director, Operations", "Department": "Operations", "Manager_ID": "E-1005", "Status": "Active", "Type": "Full-Time", "Start_Date": "2016-08-08"}, {"Employee_ID": "E-1052", "Name": "Ethan Girard", "Email": "ethan.girard@northbridge.ca", "Job_Title": "Operations Manager", "Department": "Operations", "Manager_ID": "E-1051", "Status": "Active", "Type": "Full-Time", "Start_Date": "2015-02-27"}, {"Employee_ID": "E-1053", "Name": "Jayden Grewal", "Email": "jayden.grewal@northbridge.ca", "Job_Title": "Operations Supervisor", "Department": "Operations", "Manager_ID": "E-1052", "Status": "Active", "Type": "Full-Time", "Start_Date": "2020-01-02"}, {"Employee_ID": "E-1054", "Name": "Quinn Turcotte", "Email": "quinn.turcotte@northbridge.ca", "Job_Title": "Logistics Coordinator", "Department": "Operations", "Manager_ID": "E-1053", "Status": "Active", "Type": "Full-Time", "Start_Date": "2026-04-27"}, {"Employee_ID": "E-1055", "Name": "Amara Kennedy", "Email": "amara.kennedy@northbridge.ca", "Job_Title": "Quality Assurance Specialist", "Department": "Operations", "Manager_ID": "E-1052", "Status": "Active", "Type": "Part-Time", "Start_Date": "2018-10-01"}, {"Employee_ID": "E-1056", "Name": "\u00c9tienne Desjardins", "Email": "etienne.desjardins@northbridge.ca", "Job_Title": "Operations Analyst", "Department": "Operations", "Manager_ID": "E-1052", "Status": "Active", "Type": "Full-Time", "Start_Date": "2024-09-03"}, {"Employee_ID": "E-1057", "Name": "Whitney Hawthorne", "Email": "whitney.hawthorne@northbridge.ca", "Job_Title": "Fleet Coordinator", "Department": "Operations", "Manager_ID": "E-1053", "Status": "Active", "Type": "Full-Time", "Start_Date": "2022-03-07"}, {"Employee_ID": "E-1058", "Name": "Ren\u00e9e Kaur", "Email": "renee.kaur@northbridge.ca", "Job_Title": "Director, Sales", "Department": "Sales", "Manager_ID": "E-1006", "Status": "Active", "Type": "Full-Time", "Start_Date": "2013-09-17"}, {"Employee_ID": "E-1059", "Name": "Genevieve Dubois", "Email": "genevieve.dubois@northbridge.ca", "Job_Title": "Sales Manager", "Department": "Sales", "Manager_ID": "E-1058", "Status": "Active", "Type": "Full-Time", "Start_Date": "2025-08-05"}, {"Employee_ID": "E-1060", "Name": "Andre Ahmed", "Email": "andre.ahmed@northbridge.ca", "Job_Title": "Account Executive", "Department": "Sales", "Manager_ID": "E-1059", "Status": "Active", "Type": "Full-Time", "Start_Date": "2026-05-11"}, {"Employee_ID": "E-1061", "Name": "Shelby Zielinski", "Email": "shelby.zielinski@northbridge.ca", "Job_Title": "Senior Account Executive", "Department": "Sales", "Manager_ID": "E-1059", "Status": "Active", "Type": "Full-Time", "Start_Date": "2024-04-25"}, {"Employee_ID": "E-1062", "Name": "Pauline Eastman", "Email": "pauline.eastman@northbridge.ca", "Job_Title": "Sales Operations Analyst", "Department": "Sales", "Manager_ID": "E-1058", "Status": "Active", "Type": "Full-Time", "Start_Date": "2024-05-13"}, {"Employee_ID": "E-1063", "Name": "Connor Jodoin", "Email": "connor.jodoin@northbridge.ca", "Job_Title": "Customer Success Manager", "Department": "Sales", "Manager_ID": "E-1058", "Status": "Active", "Type": "Full-Time", "Start_Date": "2026-04-06"}, {"Employee_ID": "E-1064", "Name": "Adrien Doucet", "Email": "adrien.doucet@northbridge.ca", "Job_Title": "Bilingual Account Executive", "Department": "Sales", "Manager_ID": "E-1059", "Status": "Active", "Type": "Full-Time", "Start_Date": "2018-03-23"}, {"Employee_ID": "E-1065", "Name": "Adrien Kowalski", "Email": "adrien.kowalski@northbridge.ca", "Job_Title": "Recruiter", "Department": "Talent Acquisition", "Manager_ID": "E-1019", "Status": "Terminated", "Type": "Full-Time", "Start_Date": "2018-11-05"}, {"Employee_ID": "E-1066", "Name": "Val\u00e9rie Lachance", "Email": "valerie.lachance@northbridge.ca", "Job_Title": "Instructional Designer", "Department": "Learning & Development", "Manager_ID": "E-1025", "Status": "Terminated", "Type": "Full-Time", "Start_Date": "2022-02-23"}, {"Employee_ID": "E-1067", "Name": "Tessa Morneau", "Email": "tessa.morneau@northbridge.ca", "Job_Title": "Payroll Specialist", "Department": "Payroll", "Manager_ID": "E-1031", "Status": "Terminated", "Type": "Full-Time", "Start_Date": "2017-07-10"}, {"Employee_ID": "E-1068", "Name": "Anika Rivera", "Email": "anika.rivera@northbridge.ca", "Job_Title": "IT Support Analyst", "Department": "IT", "Manager_ID": "E-1043", "Status": "Terminated", "Type": "Part-Time", "Start_Date": "2016-05-31"}, {"Employee_ID": "E-1069", "Name": "Yusuf Whitfield", "Email": "yusuf.whitfield@northbridge.ca", "Job_Title": "Facilities Coordinator", "Department": "Operations", "Manager_ID": "E-1052", "Status": "Terminated", "Type": "Full-Time", "Start_Date": "2017-12-29"}, {"Employee_ID": "E-1070", "Name": "Lorraine Underhill", "Email": "lorraine.underhill@northbridge.ca", "Job_Title": "Account Executive", "Department": "Sales", "Manager_ID": "E-1059", "Status": "Terminated", "Type": "Full-Time", "Start_Date": "2016-04-12"}], "courses": [{"Course_ID": "CRS-101", "Course_Name": "Workplace Violence and Harassment Prevention (Bill 168)", "Category": "Compliance", "Delivery_Mode": "eLearning", "Duration_Hours": 1.5}, {"Course_ID": "CRS-102", "Course_Name": "WHMIS 2015 Certification", "Category": "Health & Safety", "Delivery_Mode": "eLearning", "Duration_Hours": 2.0}, {"Course_ID": "CRS-103", "Course_Name": "AODA Customer Service Standard", "Category": "Compliance", "Delivery_Mode": "eLearning", "Duration_Hours": 1.0}, {"Course_ID": "CRS-104", "Course_Name": "Ontario Employment Standards Act Essentials", "Category": "Compliance", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 3.0}, {"Course_ID": "CRS-105", "Course_Name": "Accessibility in Digital Content", "Category": "Compliance", "Delivery_Mode": "eLearning", "Duration_Hours": 1.5}, {"Course_ID": "CRS-106", "Course_Name": "Privacy and PIPEDA Fundamentals", "Category": "Compliance", "Delivery_Mode": "eLearning", "Duration_Hours": 1.5}, {"Course_ID": "CRS-107", "Course_Name": "Cybersecurity Awareness: Phishing Defence", "Category": "Compliance", "Delivery_Mode": "eLearning", "Duration_Hours": 1.0}, {"Course_ID": "CRS-108", "Course_Name": "Code of Conduct and Ethics Refresher", "Category": "Compliance", "Delivery_Mode": "eLearning", "Duration_Hours": 1.0}, {"Course_ID": "CRS-109", "Course_Name": "Anti-Money Laundering Basics", "Category": "Compliance", "Delivery_Mode": "eLearning", "Duration_Hours": 2.0}, {"Course_ID": "CRS-110", "Course_Name": "Respectful Workplace and Human Rights Code", "Category": "Compliance", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 3.0}, {"Course_ID": "CRS-111", "Course_Name": "Joint Health and Safety Committee Certification \u2013 Part 1", "Category": "Health & Safety", "Delivery_Mode": "Classroom", "Duration_Hours": 16.0}, {"Course_ID": "CRS-112", "Course_Name": "Standard First Aid and CPR Level C", "Category": "Health & Safety", "Delivery_Mode": "Classroom", "Duration_Hours": 14.0}, {"Course_ID": "CRS-113", "Course_Name": "Forklift Operator Safety", "Category": "Health & Safety", "Delivery_Mode": "Classroom", "Duration_Hours": 8.0}, {"Course_ID": "CRS-114", "Course_Name": "Ergonomics for Hybrid Workers", "Category": "Health & Safety", "Delivery_Mode": "eLearning", "Duration_Hours": 1.0}, {"Course_ID": "CRS-115", "Course_Name": "Emergency Preparedness and Evacuation", "Category": "Health & Safety", "Delivery_Mode": "Blended", "Duration_Hours": 2.0}, {"Course_ID": "CRS-116", "Course_Name": "Foundations of People Leadership", "Category": "Leadership", "Delivery_Mode": "Blended", "Duration_Hours": 21.0}, {"Course_ID": "CRS-117", "Course_Name": "Coaching Conversations for Managers", "Category": "Leadership", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 6.0}, {"Course_ID": "CRS-118", "Course_Name": "Leading Through Change", "Category": "Leadership", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 4.0}, {"Course_ID": "CRS-119", "Course_Name": "Performance Management and Goal Setting", "Category": "Leadership", "Delivery_Mode": "Blended", "Duration_Hours": 6.0}, {"Course_ID": "CRS-120", "Course_Name": "Difficult Conversations and Progressive Discipline", "Category": "Leadership", "Delivery_Mode": "Classroom", "Duration_Hours": 7.0}, {"Course_ID": "CRS-121", "Course_Name": "Inclusive Leadership and Unconscious Bias", "Category": "Leadership", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 4.0}, {"Course_ID": "CRS-122", "Course_Name": "Building High-Trust Teams", "Category": "Leadership", "Delivery_Mode": "Classroom", "Duration_Hours": 7.0}, {"Course_ID": "CRS-123", "Course_Name": "Delegation and Workload Balance", "Category": "Leadership", "Delivery_Mode": "eLearning", "Duration_Hours": 2.0}, {"Course_ID": "CRS-124", "Course_Name": "SAP SuccessFactors Employee Central Fundamentals", "Category": "HRIS", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 12.0}, {"Course_ID": "CRS-125", "Course_Name": "SAP SuccessFactors Recruiting Management", "Category": "HRIS", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 10.0}, {"Course_ID": "CRS-126", "Course_Name": "SAP SuccessFactors Learning Administration", "Category": "HRIS", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 10.0}, {"Course_ID": "CRS-127", "Course_Name": "SAP SuccessFactors Reporting with Story Reports", "Category": "HRIS", "Delivery_Mode": "eLearning", "Duration_Hours": 6.0}, {"Course_ID": "CRS-128", "Course_Name": "Position Management and Org Structures", "Category": "HRIS", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 4.0}, {"Course_ID": "CRS-129", "Course_Name": "HR Data Quality and Audit Controls", "Category": "HRIS", "Delivery_Mode": "eLearning", "Duration_Hours": 3.0}, {"Course_ID": "CRS-130", "Course_Name": "Role-Based Permissions Administration", "Category": "HRIS", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 6.0}, {"Course_ID": "CRS-131", "Course_Name": "Canadian Payroll Legislation Update 2026", "Category": "Payroll", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 4.0}, {"Course_ID": "CRS-132", "Course_Name": "Year-End: T4, T4A and RL-1 Reconciliation", "Category": "Payroll", "Delivery_Mode": "Blended", "Duration_Hours": 8.0}, {"Course_ID": "CRS-133", "Course_Name": "Records of Employment (ROE Web) Processing", "Category": "Payroll", "Delivery_Mode": "eLearning", "Duration_Hours": 2.5}, {"Course_ID": "CRS-134", "Course_Name": "Multi-Province Payroll Fundamentals", "Category": "Payroll", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 7.0}, {"Course_ID": "CRS-135", "Course_Name": "Garnishments and Third-Party Demands", "Category": "Payroll", "Delivery_Mode": "eLearning", "Duration_Hours": 2.0}, {"Course_ID": "CRS-136", "Course_Name": "Taxable Benefits and Allowances", "Category": "Payroll", "Delivery_Mode": "eLearning", "Duration_Hours": 3.0}, {"Course_ID": "CRS-137", "Course_Name": "Excel for HR Analytics", "Category": "Technical", "Delivery_Mode": "Blended", "Duration_Hours": 12.0}, {"Course_ID": "CRS-138", "Course_Name": "Power BI Dashboard Design", "Category": "Technical", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 14.0}, {"Course_ID": "CRS-139", "Course_Name": "SQL for Business Reporting", "Category": "Technical", "Delivery_Mode": "eLearning", "Duration_Hours": 10.0}, {"Course_ID": "CRS-140", "Course_Name": "Introduction to Python for Analysts", "Category": "Technical", "Delivery_Mode": "Blended", "Duration_Hours": 20.0}, {"Course_ID": "CRS-141", "Course_Name": "Microsoft Azure Fundamentals (AZ-900)", "Category": "Technical", "Delivery_Mode": "eLearning", "Duration_Hours": 9.0}, {"Course_ID": "CRS-142", "Course_Name": "Secure Coding Practices", "Category": "Technical", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 8.0}, {"Course_ID": "CRS-143", "Course_Name": "Git and Version Control Essentials", "Category": "Technical", "Delivery_Mode": "eLearning", "Duration_Hours": 4.0}, {"Course_ID": "CRS-144", "Course_Name": "Agile and Scrum Foundations", "Category": "Technical", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 14.0}, {"Course_ID": "CRS-145", "Course_Name": "Consultative Selling Skills", "Category": "Sales", "Delivery_Mode": "Classroom", "Duration_Hours": 14.0}, {"Course_ID": "CRS-146", "Course_Name": "Salesforce CRM Hygiene and Pipeline Discipline", "Category": "Sales", "Delivery_Mode": "eLearning", "Duration_Hours": 3.0}, {"Course_ID": "CRS-147", "Course_Name": "Negotiating Enterprise Agreements", "Category": "Sales", "Delivery_Mode": "Classroom", "Duration_Hours": 7.0}, {"Course_ID": "CRS-148", "Course_Name": "Customer Success Playbook", "Category": "Sales", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 5.0}, {"Course_ID": "CRS-149", "Course_Name": "Territory and Account Planning", "Category": "Sales", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 4.0}, {"Course_ID": "CRS-150", "Course_Name": "Lean Six Sigma Yellow Belt", "Category": "Operations", "Delivery_Mode": "Blended", "Duration_Hours": 24.0}, {"Course_ID": "CRS-151", "Course_Name": "Root Cause Analysis and CAPA", "Category": "Operations", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 6.0}, {"Course_ID": "CRS-152", "Course_Name": "Inventory Accuracy and Cycle Counting", "Category": "Operations", "Delivery_Mode": "eLearning", "Duration_Hours": 3.0}, {"Course_ID": "CRS-153", "Course_Name": "Vendor and Contract Management", "Category": "Operations", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 5.0}, {"Course_ID": "CRS-154", "Course_Name": "Business Writing for Professionals", "Category": "Professional Skills", "Delivery_Mode": "eLearning", "Duration_Hours": 4.0}, {"Course_ID": "CRS-155", "Course_Name": "Presenting with Confidence", "Category": "Professional Skills", "Delivery_Mode": "Classroom", "Duration_Hours": 7.0}, {"Course_ID": "CRS-156", "Course_Name": "Time Management and Prioritization", "Category": "Professional Skills", "Delivery_Mode": "eLearning", "Duration_Hours": 2.0}, {"Course_ID": "CRS-157", "Course_Name": "French for the Workplace \u2013 Level 1", "Category": "Professional Skills", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 30.0}, {"Course_ID": "CRS-158", "Course_Name": "Project Management Essentials", "Category": "Professional Skills", "Delivery_Mode": "Blended", "Duration_Hours": 16.0}, {"Course_ID": "CRS-159", "Course_Name": "Onboarding at Northbridge: Your First 30 Days", "Category": "Onboarding", "Delivery_Mode": "eLearning", "Duration_Hours": 2.0}, {"Course_ID": "CRS-160", "Course_Name": "Benefits and Pension Orientation", "Category": "Onboarding", "Delivery_Mode": "Virtual Instructor-Led", "Duration_Hours": 1.5}], "enrollments": [{"Enrollment_ID": "ENR-5001", "Employee_ID": "E-1001", "Course_ID": "CRS-110", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5002", "Employee_ID": "E-1001", "Course_ID": "CRS-109", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-03-12", "Score": 81}, {"Enrollment_ID": "ENR-5003", "Employee_ID": "E-1001", "Course_ID": "CRS-119", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5004", "Employee_ID": "E-1002", "Course_ID": "CRS-107", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-05-15", "Score": 83}, {"Enrollment_ID": "ENR-5005", "Employee_ID": "E-1002", "Course_ID": "CRS-105", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5006", "Employee_ID": "E-1002", "Course_ID": "CRS-116", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-01-01", "Score": 77}, {"Enrollment_ID": "ENR-5007", "Employee_ID": "E-1002", "Course_ID": "CRS-154", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-08-22", "Score": 76}, {"Enrollment_ID": "ENR-5008", "Employee_ID": "E-1002", "Course_ID": "CRS-122", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5009", "Employee_ID": "E-1003", "Course_ID": "CRS-106", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5010", "Employee_ID": "E-1003", "Course_ID": "CRS-108", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-02-19", "Score": 76}, {"Enrollment_ID": "ENR-5011", "Employee_ID": "E-1003", "Course_ID": "CRS-143", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-12-22", "Score": 86}, {"Enrollment_ID": "ENR-5012", "Employee_ID": "E-1003", "Course_ID": "CRS-154", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-11-27", "Score": 100}, {"Enrollment_ID": "ENR-5013", "Employee_ID": "E-1003", "Course_ID": "CRS-153", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-02-10", "Score": 83}, {"Enrollment_ID": "ENR-5014", "Employee_ID": "E-1003", "Course_ID": "CRS-121", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5015", "Employee_ID": "E-1004", "Course_ID": "CRS-105", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5016", "Employee_ID": "E-1004", "Course_ID": "CRS-106", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-03-05", "Score": 82}, {"Enrollment_ID": "ENR-5017", "Employee_ID": "E-1004", "Course_ID": "CRS-137", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-04-11", "Score": 94}, {"Enrollment_ID": "ENR-5018", "Employee_ID": "E-1004", "Course_ID": "CRS-125", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-01-16", "Score": 77}, {"Enrollment_ID": "ENR-5019", "Employee_ID": "E-1004", "Course_ID": "CRS-122", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-01-13", "Score": 64}, {"Enrollment_ID": "ENR-5020", "Employee_ID": "E-1005", "Course_ID": "CRS-110", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5021", "Employee_ID": "E-1005", "Course_ID": "CRS-159", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-08-29", "Score": 82}, {"Enrollment_ID": "ENR-5022", "Employee_ID": "E-1005", "Course_ID": "CRS-153", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5023", "Employee_ID": "E-1005", "Course_ID": "CRS-102", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5024", "Employee_ID": "E-1005", "Course_ID": "CRS-154", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-01-22", "Score": 92}, {"Enrollment_ID": "ENR-5025", "Employee_ID": "E-1006", "Course_ID": "CRS-101", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-02-19", "Score": 79}, {"Enrollment_ID": "ENR-5026", "Employee_ID": "E-1006", "Course_ID": "CRS-105", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-09-04", "Score": 71}, {"Enrollment_ID": "ENR-5027", "Employee_ID": "E-1006", "Course_ID": "CRS-146", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-02-11", "Score": 77}, {"Enrollment_ID": "ENR-5028", "Employee_ID": "E-1006", "Course_ID": "CRS-157", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-02-17", "Score": 96}, {"Enrollment_ID": "ENR-5029", "Employee_ID": "E-1007", "Course_ID": "CRS-103", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-05-07", "Score": 66}, {"Enrollment_ID": "ENR-5030", "Employee_ID": "E-1007", "Course_ID": "CRS-104", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5031", "Employee_ID": "E-1007", "Course_ID": "CRS-123", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-10-10", "Score": 88}, {"Enrollment_ID": "ENR-5032", "Employee_ID": "E-1007", "Course_ID": "CRS-122", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5033", "Employee_ID": "E-1008", "Course_ID": "CRS-159", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-02-07", "Score": 100}, {"Enrollment_ID": "ENR-5034", "Employee_ID": "E-1008", "Course_ID": "CRS-106", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-04-03", "Score": 93}, {"Enrollment_ID": "ENR-5035", "Employee_ID": "E-1008", "Course_ID": "CRS-116", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5036", "Employee_ID": "E-1008", "Course_ID": "CRS-154", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5037", "Employee_ID": "E-1009", "Course_ID": "CRS-110", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5038", "Employee_ID": "E-1009", "Course_ID": "CRS-104", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-06-23", "Score": 76}, {"Enrollment_ID": "ENR-5039", "Employee_ID": "E-1009", "Course_ID": "CRS-130", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5040", "Employee_ID": "E-1009", "Course_ID": "CRS-119", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-06-26", "Score": 81}, {"Enrollment_ID": "ENR-5041", "Employee_ID": "E-1009", "Course_ID": "CRS-155", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5042", "Employee_ID": "E-1010", "Course_ID": "CRS-104", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5043", "Employee_ID": "E-1010", "Course_ID": "CRS-106", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-04-15", "Score": 74}, {"Enrollment_ID": "ENR-5044", "Employee_ID": "E-1011", "Course_ID": "CRS-159", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5045", "Employee_ID": "E-1011", "Course_ID": "CRS-160", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-03-31", "Score": 80}, {"Enrollment_ID": "ENR-5046", "Employee_ID": "E-1011", "Course_ID": "CRS-127", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-05-08", "Score": 99}, {"Enrollment_ID": "ENR-5047", "Employee_ID": "E-1011", "Course_ID": "CRS-122", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5048", "Employee_ID": "E-1011", "Course_ID": "CRS-155", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5049", "Employee_ID": "E-1012", "Course_ID": "CRS-104", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5050", "Employee_ID": "E-1012", "Course_ID": "CRS-110", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5051", "Employee_ID": "E-1012", "Course_ID": "CRS-119", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5052", "Employee_ID": "E-1012", "Course_ID": "CRS-158", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-09-01", "Score": 89}, {"Enrollment_ID": "ENR-5053", "Employee_ID": "E-1013", "Course_ID": "CRS-108", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-05-02", "Score": 89}, {"Enrollment_ID": "ENR-5054", "Employee_ID": "E-1013", "Course_ID": "CRS-110", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5055", "Employee_ID": "E-1013", "Course_ID": "CRS-155", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5056", "Employee_ID": "E-1014", "Course_ID": "CRS-107", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-03-06", "Score": 76}, {"Enrollment_ID": "ENR-5057", "Employee_ID": "E-1014", "Course_ID": "CRS-160", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5058", "Employee_ID": "E-1014", "Course_ID": "CRS-127", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5059", "Employee_ID": "E-1014", "Course_ID": "CRS-122", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-06-02", "Score": 92}, {"Enrollment_ID": "ENR-5060", "Employee_ID": "E-1014", "Course_ID": "CRS-155", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-03-24", "Score": 86}, {"Enrollment_ID": "ENR-5061", "Employee_ID": "E-1015", "Course_ID": "CRS-106", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5062", "Employee_ID": "E-1015", "Course_ID": "CRS-107", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5063", "Employee_ID": "E-1015", "Course_ID": "CRS-130", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5064", "Employee_ID": "E-1015", "Course_ID": "CRS-154", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5065", "Employee_ID": "E-1016", "Course_ID": "CRS-104", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5066", "Employee_ID": "E-1016", "Course_ID": "CRS-110", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-01-23", "Score": 97}, {"Enrollment_ID": "ENR-5067", "Employee_ID": "E-1016", "Course_ID": "CRS-125", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5068", "Employee_ID": "E-1016", "Course_ID": "CRS-154", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-04-29", "Score": 83}, {"Enrollment_ID": "ENR-5069", "Employee_ID": "E-1017", "Course_ID": "CRS-110", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-12-22", "Score": 84}, {"Enrollment_ID": "ENR-5070", "Employee_ID": "E-1017", "Course_ID": "CRS-105", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-06-10", "Score": 84}, {"Enrollment_ID": "ENR-5071", "Employee_ID": "E-1017", "Course_ID": "CRS-124", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5072", "Employee_ID": "E-1017", "Course_ID": "CRS-155", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-07-03", "Score": 75}, {"Enrollment_ID": "ENR-5073", "Employee_ID": "E-1018", "Course_ID": "CRS-103", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-01-09", "Score": 77}, {"Enrollment_ID": "ENR-5074", "Employee_ID": "E-1018", "Course_ID": "CRS-160", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-01-16", "Score": 85}, {"Enrollment_ID": "ENR-5075", "Employee_ID": "E-1018", "Course_ID": "CRS-120", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-06-24", "Score": 97}, {"Enrollment_ID": "ENR-5076", "Employee_ID": "E-1018", "Course_ID": "CRS-117", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5077", "Employee_ID": "E-1019", "Course_ID": "CRS-159", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-04-17", "Score": 75}, {"Enrollment_ID": "ENR-5078", "Employee_ID": "E-1019", "Course_ID": "CRS-160", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-12-26", "Score": 67}, {"Enrollment_ID": "ENR-5079", "Employee_ID": "E-1019", "Course_ID": "CRS-126", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-04-10", "Score": 68}, {"Enrollment_ID": "ENR-5080", "Employee_ID": "E-1019", "Course_ID": "CRS-154", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-03-21", "Score": 75}, {"Enrollment_ID": "ENR-5081", "Employee_ID": "E-1019", "Course_ID": "CRS-118", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5082", "Employee_ID": "E-1019", "Course_ID": "CRS-120", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-02-27", "Score": 98}, {"Enrollment_ID": "ENR-5083", "Employee_ID": "E-1020", "Course_ID": "CRS-107", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-03-13", "Score": 78}, {"Enrollment_ID": "ENR-5084", "Employee_ID": "E-1020", "Course_ID": "CRS-160", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-11-21", "Score": 68}, {"Enrollment_ID": "ENR-5085", "Employee_ID": "E-1020", "Course_ID": "CRS-118", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5086", "Employee_ID": "E-1021", "Course_ID": "CRS-108", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5087", "Employee_ID": "E-1021", "Course_ID": "CRS-160", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5088", "Employee_ID": "E-1021", "Course_ID": "CRS-123", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-04-17", "Score": 79}, {"Enrollment_ID": "ENR-5089", "Employee_ID": "E-1022", "Course_ID": "CRS-103", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5090", "Employee_ID": "E-1022", "Course_ID": "CRS-105", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5091", "Employee_ID": "E-1022", "Course_ID": "CRS-129", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5092", "Employee_ID": "E-1022", "Course_ID": "CRS-154", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-03-20", "Score": 78}, {"Enrollment_ID": "ENR-5093", "Employee_ID": "E-1023", "Course_ID": "CRS-104", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-04-06", "Score": 78}, {"Enrollment_ID": "ENR-5094", "Employee_ID": "E-1023", "Course_ID": "CRS-109", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-05-15", "Score": 93}, {"Enrollment_ID": "ENR-5095", "Employee_ID": "E-1024", "Course_ID": "CRS-108", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5096", "Employee_ID": "E-1024", "Course_ID": "CRS-159", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-06-19", "Score": 78}, {"Enrollment_ID": "ENR-5097", "Employee_ID": "E-1024", "Course_ID": "CRS-144", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-01-28", "Score": 75}, {"Enrollment_ID": "ENR-5098", "Employee_ID": "E-1024", "Course_ID": "CRS-123", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5099", "Employee_ID": "E-1025", "Course_ID": "CRS-103", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-11-21", "Score": 97}, {"Enrollment_ID": "ENR-5100", "Employee_ID": "E-1025", "Course_ID": "CRS-101", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-02-19", "Score": 89}, {"Enrollment_ID": "ENR-5101", "Employee_ID": "E-1025", "Course_ID": "CRS-124", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5102", "Employee_ID": "E-1025", "Course_ID": "CRS-119", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5103", "Employee_ID": "E-1026", "Course_ID": "CRS-109", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-06-02", "Score": 75}, {"Enrollment_ID": "ENR-5104", "Employee_ID": "E-1026", "Course_ID": "CRS-106", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-04-27", "Score": 93}, {"Enrollment_ID": "ENR-5105", "Employee_ID": "E-1026", "Course_ID": "CRS-126", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5106", "Employee_ID": "E-1026", "Course_ID": "CRS-157", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5107", "Employee_ID": "E-1027", "Course_ID": "CRS-160", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-04-11", "Score": 64}, {"Enrollment_ID": "ENR-5108", "Employee_ID": "E-1027", "Course_ID": "CRS-107", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-06-20", "Score": 63}, {"Enrollment_ID": "ENR-5109", "Employee_ID": "E-1027", "Course_ID": "CRS-130", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-03-19", "Score": 99}, {"Enrollment_ID": "ENR-5110", "Employee_ID": "E-1027", "Course_ID": "CRS-154", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5111", "Employee_ID": "E-1027", "Course_ID": "CRS-139", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5112", "Employee_ID": "E-1028", "Course_ID": "CRS-107", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-05-21", "Score": 87}, {"Enrollment_ID": "ENR-5113", "Employee_ID": "E-1028", "Course_ID": "CRS-103", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-03-03", "Score": 84}, {"Enrollment_ID": "ENR-5114", "Employee_ID": "E-1028", "Course_ID": "CRS-128", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5115", "Employee_ID": "E-1028", "Course_ID": "CRS-141", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5116", "Employee_ID": "E-1029", "Course_ID": "CRS-103", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5117", "Employee_ID": "E-1029", "Course_ID": "CRS-106", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-06-13", "Score": 66}, {"Enrollment_ID": "ENR-5118", "Employee_ID": "E-1029", "Course_ID": "CRS-128", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-06-03", "Score": 84}, {"Enrollment_ID": "ENR-5119", "Employee_ID": "E-1029", "Course_ID": "CRS-154", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-11-07", "Score": 90}, {"Enrollment_ID": "ENR-5120", "Employee_ID": "E-1029", "Course_ID": "CRS-139", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-11-13", "Score": 95}, {"Enrollment_ID": "ENR-5121", "Employee_ID": "E-1030", "Course_ID": "CRS-104", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5122", "Employee_ID": "E-1030", "Course_ID": "CRS-109", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-10-07", "Score": 71}, {"Enrollment_ID": "ENR-5123", "Employee_ID": "E-1030", "Course_ID": "CRS-131", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5124", "Employee_ID": "E-1030", "Course_ID": "CRS-154", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-07-10", "Score": 83}, {"Enrollment_ID": "ENR-5125", "Employee_ID": "E-1030", "Course_ID": "CRS-119", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-09-05", "Score": 96}, {"Enrollment_ID": "ENR-5126", "Employee_ID": "E-1031", "Course_ID": "CRS-105", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-08-20", "Score": 87}, {"Enrollment_ID": "ENR-5127", "Employee_ID": "E-1031", "Course_ID": "CRS-107", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-01-17", "Score": 69}, {"Enrollment_ID": "ENR-5128", "Employee_ID": "E-1031", "Course_ID": "CRS-140", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-09-11", "Score": 95}, {"Enrollment_ID": "ENR-5129", "Employee_ID": "E-1031", "Course_ID": "CRS-156", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-05-21", "Score": 71}, {"Enrollment_ID": "ENR-5130", "Employee_ID": "E-1031", "Course_ID": "CRS-116", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-08-29", "Score": 78}, {"Enrollment_ID": "ENR-5131", "Employee_ID": "E-1032", "Course_ID": "CRS-101", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5132", "Employee_ID": "E-1032", "Course_ID": "CRS-160", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5133", "Employee_ID": "E-1032", "Course_ID": "CRS-131", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-09-18", "Score": 94}, {"Enrollment_ID": "ENR-5134", "Employee_ID": "E-1032", "Course_ID": "CRS-144", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-10-07", "Score": 78}, {"Enrollment_ID": "ENR-5135", "Employee_ID": "E-1033", "Course_ID": "CRS-101", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5136", "Employee_ID": "E-1033", "Course_ID": "CRS-108", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-04-30", "Score": 87}, {"Enrollment_ID": "ENR-5137", "Employee_ID": "E-1033", "Course_ID": "CRS-131", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-05-12", "Score": 90}, {"Enrollment_ID": "ENR-5138", "Employee_ID": "E-1034", "Course_ID": "CRS-160", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5139", "Employee_ID": "E-1034", "Course_ID": "CRS-104", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5140", "Employee_ID": "E-1034", "Course_ID": "CRS-137", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-12-11", "Score": 100}, {"Enrollment_ID": "ENR-5141", "Employee_ID": "E-1034", "Course_ID": "CRS-157", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-12-09", "Score": 85}, {"Enrollment_ID": "ENR-5142", "Employee_ID": "E-1035", "Course_ID": "CRS-159", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5143", "Employee_ID": "E-1035", "Course_ID": "CRS-104", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5144", "Employee_ID": "E-1035", "Course_ID": "CRS-133", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5145", "Employee_ID": "E-1036", "Course_ID": "CRS-159", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-04-30", "Score": 66}, {"Enrollment_ID": "ENR-5146", "Employee_ID": "E-1036", "Course_ID": "CRS-106", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5147", "Employee_ID": "E-1036", "Course_ID": "CRS-142", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-02-11", "Score": 75}, {"Enrollment_ID": "ENR-5148", "Employee_ID": "E-1036", "Course_ID": "CRS-155", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-12-10", "Score": 90}, {"Enrollment_ID": "ENR-5149", "Employee_ID": "E-1036", "Course_ID": "CRS-118", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5150", "Employee_ID": "E-1037", "Course_ID": "CRS-108", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5151", "Employee_ID": "E-1037", "Course_ID": "CRS-160", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-03-06", "Score": 93}, {"Enrollment_ID": "ENR-5152", "Employee_ID": "E-1037", "Course_ID": "CRS-153", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5153", "Employee_ID": "E-1038", "Course_ID": "CRS-160", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5154", "Employee_ID": "E-1038", "Course_ID": "CRS-101", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5155", "Employee_ID": "E-1038", "Course_ID": "CRS-155", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-03-28", "Score": 84}, {"Enrollment_ID": "ENR-5156", "Employee_ID": "E-1038", "Course_ID": "CRS-151", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-10-17", "Score": 62}, {"Enrollment_ID": "ENR-5157", "Employee_ID": "E-1039", "Course_ID": "CRS-103", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5158", "Employee_ID": "E-1039", "Course_ID": "CRS-106", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5159", "Employee_ID": "E-1039", "Course_ID": "CRS-157", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-05-19", "Score": 68}, {"Enrollment_ID": "ENR-5160", "Employee_ID": "E-1039", "Course_ID": "CRS-152", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-06-12", "Score": 92}, {"Enrollment_ID": "ENR-5161", "Employee_ID": "E-1040", "Course_ID": "CRS-159", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5162", "Employee_ID": "E-1040", "Course_ID": "CRS-103", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5163", "Employee_ID": "E-1040", "Course_ID": "CRS-138", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5164", "Employee_ID": "E-1040", "Course_ID": "CRS-154", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-04-01", "Score": 63}, {"Enrollment_ID": "ENR-5165", "Employee_ID": "E-1040", "Course_ID": "CRS-152", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5166", "Employee_ID": "E-1041", "Course_ID": "CRS-103", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-07-06", "Score": 76}, {"Enrollment_ID": "ENR-5167", "Employee_ID": "E-1041", "Course_ID": "CRS-107", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5168", "Employee_ID": "E-1041", "Course_ID": "CRS-139", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-04-24", "Score": 86}, {"Enrollment_ID": "ENR-5169", "Employee_ID": "E-1041", "Course_ID": "CRS-156", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-05-30", "Score": 89}, {"Enrollment_ID": "ENR-5170", "Employee_ID": "E-1041", "Course_ID": "CRS-150", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-06-03", "Score": 93}, {"Enrollment_ID": "ENR-5171", "Employee_ID": "E-1042", "Course_ID": "CRS-101", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5172", "Employee_ID": "E-1042", "Course_ID": "CRS-103", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-10-28", "Score": 70}, {"Enrollment_ID": "ENR-5173", "Employee_ID": "E-1042", "Course_ID": "CRS-138", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-12-29", "Score": 76}, {"Enrollment_ID": "ENR-5174", "Employee_ID": "E-1042", "Course_ID": "CRS-126", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5175", "Employee_ID": "E-1042", "Course_ID": "CRS-155", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-06-27", "Score": 96}, {"Enrollment_ID": "ENR-5176", "Employee_ID": "E-1042", "Course_ID": "CRS-121", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-03-06", "Score": 87}, {"Enrollment_ID": "ENR-5177", "Employee_ID": "E-1043", "Course_ID": "CRS-107", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-05-16", "Score": 83}, {"Enrollment_ID": "ENR-5178", "Employee_ID": "E-1043", "Course_ID": "CRS-103", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-07-04", "Score": 66}, {"Enrollment_ID": "ENR-5179", "Employee_ID": "E-1043", "Course_ID": "CRS-141", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5180", "Employee_ID": "E-1043", "Course_ID": "CRS-158", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-01-27", "Score": 86}, {"Enrollment_ID": "ENR-5181", "Employee_ID": "E-1043", "Course_ID": "CRS-116", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-03-04", "Score": 81}, {"Enrollment_ID": "ENR-5182", "Employee_ID": "E-1044", "Course_ID": "CRS-109", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-06-19", "Score": 97}, {"Enrollment_ID": "ENR-5183", "Employee_ID": "E-1044", "Course_ID": "CRS-107", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-02-26", "Score": 77}, {"Enrollment_ID": "ENR-5184", "Employee_ID": "E-1044", "Course_ID": "CRS-158", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5185", "Employee_ID": "E-1045", "Course_ID": "CRS-108", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-07-11", "Score": 70}, {"Enrollment_ID": "ENR-5186", "Employee_ID": "E-1045", "Course_ID": "CRS-160", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-05-15", "Score": 80}, {"Enrollment_ID": "ENR-5187", "Employee_ID": "E-1045", "Course_ID": "CRS-143", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5188", "Employee_ID": "E-1045", "Course_ID": "CRS-129", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5189", "Employee_ID": "E-1046", "Course_ID": "CRS-104", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-04-09", "Score": 75}, {"Enrollment_ID": "ENR-5190", "Employee_ID": "E-1046", "Course_ID": "CRS-103", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-03-06", "Score": 85}, {"Enrollment_ID": "ENR-5191", "Employee_ID": "E-1046", "Course_ID": "CRS-141", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-05-01", "Score": 79}, {"Enrollment_ID": "ENR-5192", "Employee_ID": "E-1046", "Course_ID": "CRS-158", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-02-26", "Score": 95}, {"Enrollment_ID": "ENR-5193", "Employee_ID": "E-1047", "Course_ID": "CRS-101", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-07-08", "Score": 91}, {"Enrollment_ID": "ENR-5194", "Employee_ID": "E-1047", "Course_ID": "CRS-105", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-12-12", "Score": 100}, {"Enrollment_ID": "ENR-5195", "Employee_ID": "E-1047", "Course_ID": "CRS-143", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-11-24", "Score": 87}, {"Enrollment_ID": "ENR-5196", "Employee_ID": "E-1047", "Course_ID": "CRS-128", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-09-19", "Score": 70}, {"Enrollment_ID": "ENR-5197", "Employee_ID": "E-1048", "Course_ID": "CRS-106", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-10-17", "Score": 62}, {"Enrollment_ID": "ENR-5198", "Employee_ID": "E-1048", "Course_ID": "CRS-160", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-02-19", "Score": 94}, {"Enrollment_ID": "ENR-5199", "Employee_ID": "E-1048", "Course_ID": "CRS-128", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-02-11", "Score": 88}, {"Enrollment_ID": "ENR-5200", "Employee_ID": "E-1048", "Course_ID": "CRS-157", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5201", "Employee_ID": "E-1049", "Course_ID": "CRS-110", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5202", "Employee_ID": "E-1049", "Course_ID": "CRS-160", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5203", "Employee_ID": "E-1049", "Course_ID": "CRS-125", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5204", "Employee_ID": "E-1049", "Course_ID": "CRS-157", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5205", "Employee_ID": "E-1050", "Course_ID": "CRS-160", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-02-20", "Score": 93}, {"Enrollment_ID": "ENR-5206", "Employee_ID": "E-1050", "Course_ID": "CRS-109", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-03-06", "Score": 100}, {"Enrollment_ID": "ENR-5207", "Employee_ID": "E-1050", "Course_ID": "CRS-137", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-03-21", "Score": 71}, {"Enrollment_ID": "ENR-5208", "Employee_ID": "E-1050", "Course_ID": "CRS-124", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-09-26", "Score": 88}, {"Enrollment_ID": "ENR-5209", "Employee_ID": "E-1050", "Course_ID": "CRS-156", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-12-26", "Score": 96}, {"Enrollment_ID": "ENR-5210", "Employee_ID": "E-1051", "Course_ID": "CRS-159", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-05-23", "Score": 93}, {"Enrollment_ID": "ENR-5211", "Employee_ID": "E-1051", "Course_ID": "CRS-109", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5212", "Employee_ID": "E-1051", "Course_ID": "CRS-152", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-01-17", "Score": 97}, {"Enrollment_ID": "ENR-5213", "Employee_ID": "E-1051", "Course_ID": "CRS-156", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5214", "Employee_ID": "E-1051", "Course_ID": "CRS-118", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-09-26", "Score": 70}, {"Enrollment_ID": "ENR-5215", "Employee_ID": "E-1052", "Course_ID": "CRS-104", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5216", "Employee_ID": "E-1052", "Course_ID": "CRS-110", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5217", "Employee_ID": "E-1052", "Course_ID": "CRS-153", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-01-23", "Score": 82}, {"Enrollment_ID": "ENR-5218", "Employee_ID": "E-1052", "Course_ID": "CRS-155", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-03-11", "Score": 64}, {"Enrollment_ID": "ENR-5219", "Employee_ID": "E-1052", "Course_ID": "CRS-119", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-07-06", "Score": 79}, {"Enrollment_ID": "ENR-5220", "Employee_ID": "E-1053", "Course_ID": "CRS-101", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-06-27", "Score": 90}, {"Enrollment_ID": "ENR-5221", "Employee_ID": "E-1053", "Course_ID": "CRS-110", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-03-05", "Score": 88}, {"Enrollment_ID": "ENR-5222", "Employee_ID": "E-1053", "Course_ID": "CRS-151", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-03-19", "Score": 90}, {"Enrollment_ID": "ENR-5223", "Employee_ID": "E-1053", "Course_ID": "CRS-113", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5224", "Employee_ID": "E-1054", "Course_ID": "CRS-105", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5225", "Employee_ID": "E-1054", "Course_ID": "CRS-103", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-07-07", "Score": 82}, {"Enrollment_ID": "ENR-5226", "Employee_ID": "E-1054", "Course_ID": "CRS-153", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-06-26", "Score": 77}, {"Enrollment_ID": "ENR-5227", "Employee_ID": "E-1054", "Course_ID": "CRS-158", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-05-29", "Score": 84}, {"Enrollment_ID": "ENR-5228", "Employee_ID": "E-1055", "Course_ID": "CRS-107", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-04-08", "Score": 76}, {"Enrollment_ID": "ENR-5229", "Employee_ID": "E-1055", "Course_ID": "CRS-106", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5230", "Employee_ID": "E-1055", "Course_ID": "CRS-114", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5231", "Employee_ID": "E-1055", "Course_ID": "CRS-158", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-01-27", "Score": 92}, {"Enrollment_ID": "ENR-5232", "Employee_ID": "E-1056", "Course_ID": "CRS-101", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-12-26", "Score": 80}, {"Enrollment_ID": "ENR-5233", "Employee_ID": "E-1056", "Course_ID": "CRS-108", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-05-06", "Score": 72}, {"Enrollment_ID": "ENR-5234", "Employee_ID": "E-1056", "Course_ID": "CRS-150", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-06-18", "Score": 86}, {"Enrollment_ID": "ENR-5235", "Employee_ID": "E-1056", "Course_ID": "CRS-158", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5236", "Employee_ID": "E-1057", "Course_ID": "CRS-103", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5237", "Employee_ID": "E-1057", "Course_ID": "CRS-108", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5238", "Employee_ID": "E-1057", "Course_ID": "CRS-150", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-03-23", "Score": 85}, {"Enrollment_ID": "ENR-5239", "Employee_ID": "E-1058", "Course_ID": "CRS-106", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5240", "Employee_ID": "E-1058", "Course_ID": "CRS-159", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-10-03", "Score": 92}, {"Enrollment_ID": "ENR-5241", "Employee_ID": "E-1058", "Course_ID": "CRS-147", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5242", "Employee_ID": "E-1058", "Course_ID": "CRS-120", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5243", "Employee_ID": "E-1059", "Course_ID": "CRS-110", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5244", "Employee_ID": "E-1059", "Course_ID": "CRS-159", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-10-16", "Score": 89}, {"Enrollment_ID": "ENR-5245", "Employee_ID": "E-1059", "Course_ID": "CRS-145", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5246", "Employee_ID": "E-1059", "Course_ID": "CRS-154", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5247", "Employee_ID": "E-1059", "Course_ID": "CRS-123", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-03-16", "Score": 86}, {"Enrollment_ID": "ENR-5248", "Employee_ID": "E-1060", "Course_ID": "CRS-103", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5249", "Employee_ID": "E-1060", "Course_ID": "CRS-106", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-07-02", "Score": 94}, {"Enrollment_ID": "ENR-5250", "Employee_ID": "E-1060", "Course_ID": "CRS-154", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5251", "Employee_ID": "E-1060", "Course_ID": "CRS-140", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-07-02", "Score": 91}, {"Enrollment_ID": "ENR-5252", "Employee_ID": "E-1061", "Course_ID": "CRS-104", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-07-03", "Score": 98}, {"Enrollment_ID": "ENR-5253", "Employee_ID": "E-1061", "Course_ID": "CRS-107", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-12-05", "Score": 67}, {"Enrollment_ID": "ENR-5254", "Employee_ID": "E-1061", "Course_ID": "CRS-146", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-05-29", "Score": 77}, {"Enrollment_ID": "ENR-5255", "Employee_ID": "E-1061", "Course_ID": "CRS-140", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5256", "Employee_ID": "E-1062", "Course_ID": "CRS-104", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5257", "Employee_ID": "E-1062", "Course_ID": "CRS-110", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-05-04", "Score": 79}, {"Enrollment_ID": "ENR-5258", "Employee_ID": "E-1062", "Course_ID": "CRS-149", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-04-18", "Score": 78}, {"Enrollment_ID": "ENR-5259", "Employee_ID": "E-1062", "Course_ID": "CRS-156", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5260", "Employee_ID": "E-1063", "Course_ID": "CRS-106", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-05-22", "Score": 90}, {"Enrollment_ID": "ENR-5261", "Employee_ID": "E-1063", "Course_ID": "CRS-104", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5262", "Employee_ID": "E-1063", "Course_ID": "CRS-154", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5263", "Employee_ID": "E-1063", "Course_ID": "CRS-142", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-05-22", "Score": 85}, {"Enrollment_ID": "ENR-5264", "Employee_ID": "E-1063", "Course_ID": "CRS-122", "Status": "Enrolled", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5265", "Employee_ID": "E-1064", "Course_ID": "CRS-160", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-05-15", "Score": 78}, {"Enrollment_ID": "ENR-5266", "Employee_ID": "E-1064", "Course_ID": "CRS-105", "Status": "In Progress", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5267", "Employee_ID": "E-1064", "Course_ID": "CRS-138", "Status": "Overdue", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "", "Score": ""}, {"Enrollment_ID": "ENR-5268", "Employee_ID": "E-1065", "Course_ID": "CRS-104", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-06-23", "Score": 90}, {"Enrollment_ID": "ENR-5269", "Employee_ID": "E-1066", "Course_ID": "CRS-103", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-11-27", "Score": 96}, {"Enrollment_ID": "ENR-5270", "Employee_ID": "E-1067", "Course_ID": "CRS-110", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-10-29", "Score": 94}, {"Enrollment_ID": "ENR-5271", "Employee_ID": "E-1068", "Course_ID": "CRS-110", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2026-06-29", "Score": 100}, {"Enrollment_ID": "ENR-5272", "Employee_ID": "E-1069", "Course_ID": "CRS-107", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-06-13", "Score": 81}, {"Enrollment_ID": "ENR-5273", "Employee_ID": "E-1070", "Course_ID": "CRS-108", "Status": "Completed", "Assigned_Date": "", "Due_Date": "", "Completion_Date": "2025-12-23", "Score": 85}]};</script>
+<script type="text/babel">
+const { useState, useEffect, useMemo, useRef, Fragment } = React;
+
+// ---------- storage adapter: uses Claude's window.storage when present, else localStorage ----------
+const storageAdapter = window.storage
+  ? window.storage
+  : {
+      async get(key) {
+        const v = localStorage.getItem(key);
+        if (v === null) { const e = new Error("not found"); throw e; }
+        return { key, value: v };
+      },
+      async set(key, value) {
+        localStorage.setItem(key, value);
+        return { key, value };
+      },
+      async delete(key) {
+        localStorage.removeItem(key);
+        return { key, deleted: true };
+      },
+    };
+
+// ---------- self-contained icon set (no external icon package needed) ----------
+function Icon({ name, size = 16, className = "", style = {} }) {
+  const p = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", className, style };
+  switch (name) {
+    case "upload": return <svg {...p}><path d="M12 3v12" /><path d="M7 8l5-5 5 5" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>;
+    case "download": return <svg {...p}><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>;
+    case "users": return <svg {...p}><circle cx="9" cy="8" r="3" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" /><circle cx="17" cy="8" r="2.5" /><path d="M15.5 14c2.6.3 4.5 2.6 4.5 6" /></svg>;
+    case "book": return <svg {...p}><path d="M4 5a2 2 0 0 1 2-2h6v16H6a2 2 0 0 0-2 2V5z" /><path d="M20 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2V5z" /></svg>;
+    case "clipboard": return <svg {...p}><rect x="5" y="4" width="14" height="17" rx="2" /><rect x="9" y="2" width="6" height="4" rx="1" /><path d="M8 11h8M8 15h5" /></svg>;
+    case "check-circle": return <svg {...p}><circle cx="12" cy="12" r="9" /><path d="M8 12l3 3 5-6" /></svg>;
+    case "shield-check": return <svg {...p}><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>;
+    case "plus": return <svg {...p}><path d="M12 5v14M5 12h14" /></svg>;
+    case "trash": return <svg {...p}><path d="M4 7h16" /><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" /><path d="M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13" /></svg>;
+    case "x": return <svg {...p}><path d="M6 6l12 12M18 6L6 18" /></svg>;
+    case "search": return <svg {...p}><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>;
+    case "alert-circle": return <svg {...p}><circle cx="12" cy="12" r="9" /><path d="M12 8v5" /><path d="M12 16h.01" /></svg>;
+    case "circle": return <svg {...p}><circle cx="12" cy="12" r="8" /></svg>;
+    case "clock": return <svg {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>;
+    case "chevron-right": return <svg {...p}><path d="M9 6l6 6-6 6" /></svg>;
+    case "building": return <svg {...p}><rect x="4" y="3" width="16" height="18" rx="1" /><path d="M9 8h1M14 8h1M9 12h1M14 12h1M9 16h1M14 16h1" /></svg>;
+    case "file-spreadsheet": return <svg {...p}><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" /><path d="M8 13h8M8 17h8M8 13v4M12 13v4M16 13v4" /></svg>;
+    case "pencil": return <svg {...p}><path d="M4 20l4-1 11-11-3-3L5 16z" /><path d="M14 6l3 3" /></svg>;
+    case "sparkles": return <svg {...p}><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z" /><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z" /></svg>;
+    case "send": return <svg {...p}><path d="M22 2L11 13" /><path d="M22 2l-7 20-4-9-9-4z" /></svg>;
+    case "loader": return <svg {...p} className={`${className} animate-spin`}><path d="M12 3v3" /><path d="M12 18v3" /><path d="M4.2 4.2l2.1 2.1" /><path d="M17.7 17.7l2.1 2.1" /><path d="M3 12h3" /><path d="M18 12h3" /><path d="M4.2 19.8l2.1-2.1" /><path d="M17.7 6.3l2.1-2.1" /></svg>;
+    case "bot": return <svg {...p}><rect x="4" y="8" width="16" height="12" rx="2" /><path d="M12 4v4" /><circle cx="12" cy="3" r="1" /><circle cx="9" cy="14" r="1" /><circle cx="15" cy="14" r="1" /></svg>;
+    case "rotate-ccw": return <svg {...p}><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>;
+    case "home": return <svg {...p}><path d="M4 11l8-7 8 7" /><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9" /></svg>;
+    case "grid": return <svg {...p}><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="8" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /><rect x="13" y="13" width="8" height="8" rx="1.5" /></svg>;
+    default: return null;
+  }
+}
+
+// ---------- constants ----------
+const DELIVERY_MODES = ["eLearning", "Virtual Instructor-Led", "Classroom", "Blended"];
+const STATUSES = ["Enrolled", "In Progress", "Completed", "Overdue"];
+const NAV = [
+  { id: "home", label: "Home", icon: "home" },
+  { id: "upload", label: "Data Upload", icon: "upload" },
+  { id: "employees", label: "Employees", icon: "users" },
+  { id: "courses", label: "Courses", icon: "grid" },
+  { id: "catalog", label: "Course Catalog", icon: "book" },
+  { id: "assign", label: "Assign Training", icon: "clipboard" },
+  { id: "enrollments", label: "Enrollments", icon: "pencil" },
+  { id: "compliance", label: "Compliance", icon: "shield-check" },
+  { id: "assistant", label: "Course Assistant", icon: "sparkles" },
+];
+const HOME_CARDS = [
+  { id: "upload", label: "Data Upload", icon: "upload", description: "Import Employees, Courses, and Enrollments from an Excel workbook." },
+  { id: "employees", label: "Employees", icon: "users", description: "Browse everyone loaded from Core Admin." },
+  { id: "courses", label: "Courses", icon: "grid", description: "Click into any course to see an AI summary and ask questions." },
+  { id: "catalog", label: "Course Catalog", icon: "book", description: "Manage the list of available training courses." },
+  { id: "assign", label: "Assign Training", icon: "clipboard", description: "Assign one or more courses to employees or a whole department." },
+  { id: "enrollments", label: "Enrollments", icon: "pencil", description: "Track status, due dates, and mark completions." },
+  { id: "compliance", label: "Compliance", icon: "shield-check", description: "See who has and hasn't completed required training." },
+  { id: "assistant", label: "Course Assistant", icon: "sparkles", description: "Get an AI summary of a course and ask questions about it." },
+];
+
+const todayISO = () => new Date().toISOString().slice(0, 10);
+
+async function callClaude({ system, messages }) {
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-6",
+      max_tokens: 1000,
+      ...(system ? { system } : {}),
+      messages,
+    }),
+  });
+  if (!res.ok) throw new Error(`Request failed (${res.status})`);
+  const data = await res.json();
+  return (data.content || [])
+    .filter((b) => b.type === "text")
+    .map((b) => b.text)
+    .join("\n")
+    .trim();
+}
+
+const toDateStr = (v) => {
+  if (!v && v !== 0) return "";
+  if (v instanceof Date) return v.toISOString().slice(0, 10);
+  if (typeof v === "number") {
+    const d = XLSX.SSF.parse_date_code(v);
+    if (d) return `${d.y}-${String(d.m).padStart(2, "0")}-${String(d.d).padStart(2, "0")}`;
+  }
+  return String(v).slice(0, 10);
+};
+const findSheet = (wb, names) => wb.SheetNames.find((n) => names.includes(n.trim().toLowerCase()));
+
+function nextId(items, key, prefix, pad) {
+  let max = 0;
+  items.forEach((it) => {
+    const m = String(it[key] || "").match(/(\d+)$/);
+    if (m) max = Math.max(max, parseInt(m[1], 10));
+  });
+  return `${prefix}${String(max + 1).padStart(pad, "0")}`;
+}
+
+// ---------- status badge ----------
+function StatusBadge({ status }) {
+  const map = {
+    Enrolled: { bg: "#EEF1F6", fg: "#4A5568", icon: "circle" },
+    "In Progress": { bg: "#FEF3D9", fg: "#92650B", icon: "clock" },
+    Completed: { bg: "#E3F5EC", fg: "#15794F", icon: "check-circle" },
+    Overdue: { bg: "#FBEAEA", fg: "#B33A3A", icon: "alert-circle" },
+    "Not Assigned": { bg: "#F1F2F4", fg: "#8B93A6", icon: "alert-circle" },
+  };
+  const s = map[status] || map.Enrolled;
+  return (
+    <span style={{ background: s.bg, color: s.fg }} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
+      <Icon name={s.icon} size={12} style={{ strokeWidth: 2.5 }} />
+      {status}
+    </span>
+  );
+}
+
+function App() {
+  const [employees, setEmployees] = useState([]);
+  const [courses, setCourses] = useState([]);
+  const [enrollments, setEnrollments] = useState([]);
+  const [tab, setTab] = useState("home");
+  const [uploadMsg, setUploadMsg] = useState(null);
+  const [hydrated, setHydrated] = useState(false);
+  const [loadedFromStorage, setLoadedFromStorage] = useState(false);
+  const [usedDefaultData, setUsedDefaultData] = useState(false);
+  const fileRef = useRef(null);
+
+  useEffect(() => {
+    (async () => {
+      const results = await Promise.allSettled([
+        storageAdapter.get("lms-employees", false),
+        storageAdapter.get("lms-courses", false),
+        storageAdapter.get("lms-enrollments", false),
+      ]);
+      let any = false;
+      if (results[0].status === "fulfilled" && results[0].value) { try { setEmployees(JSON.parse(results[0].value.value)); any = true; } catch {} }
+      if (results[1].status === "fulfilled" && results[1].value) { try { setCourses(JSON.parse(results[1].value.value)); any = true; } catch {} }
+      if (results[2].status === "fulfilled" && results[2].value) { try { setEnrollments(JSON.parse(results[2].value.value)); any = true; } catch {} }
+
+      if (!any && window.__DEFAULT_LMS_DATA__) {
+        const d = window.__DEFAULT_LMS_DATA__;
+        if (d.employees?.length) setEmployees(d.employees);
+        if (d.courses?.length) setCourses(d.courses);
+        if (d.enrollments?.length) setEnrollments(d.enrollments);
+        setUsedDefaultData(true);
+      }
+
+      setLoadedFromStorage(any);
+      setHydrated(true);
+    })();
+  }, []);
+
+  useEffect(() => { if (hydrated) storageAdapter.set("lms-employees", JSON.stringify(employees), false).catch(() => {}); }, [employees, hydrated]);
+  useEffect(() => { if (hydrated) storageAdapter.set("lms-courses", JSON.stringify(courses), false).catch(() => {}); }, [courses, hydrated]);
+  useEffect(() => { if (hydrated) storageAdapter.set("lms-enrollments", JSON.stringify(enrollments), false).catch(() => {}); }, [enrollments, hydrated]);
+
+  const clearStoredData = async () => {
+    setEmployees([]); setCourses([]); setEnrollments([]);
+    setUsedDefaultData(false);
+    await Promise.allSettled([
+      storageAdapter.set("lms-employees", "[]", false),
+      storageAdapter.set("lms-courses", "[]", false),
+      storageAdapter.set("lms-enrollments", "[]", false),
+    ]);
+    setUploadMsg({ type: "ok", text: "Cleared. Upload a workbook to start again." });
+  };
+
+  const handleFile = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (evt) => {
+      try {
+        const wb = XLSX.read(new Uint8Array(evt.target.result), { type: "array", cellDates: true });
+        const report = [];
+
+        const empSheet = findSheet(wb, ["employees"]);
+        if (empSheet) {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[empSheet], { defval: "" });
+          const emps = rows.filter((r) => r.Employee_ID).map((r) => ({
+            Employee_ID: String(r.Employee_ID).trim(), Name: r.Name || "", Email: r.Email || "",
+            Job_Title: r.Job_Title || "", Department: r.Department || "", Manager_ID: r.Manager_ID || "",
+            Status: r.Status || "Active", Type: r.Type || "", Start_Date: toDateStr(r.Start_Date),
+          }));
+          setEmployees(emps);
+          report.push(`${emps.length} employees loaded`);
+        } else report.push("No 'Employees' tab found");
+
+        const crsSheet = findSheet(wb, ["courses"]);
+        if (crsSheet) {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[crsSheet], { defval: "" });
+          const crs = rows.filter((r) => r.Course_ID).map((r) => ({
+            Course_ID: String(r.Course_ID).trim(), Course_Name: r.Course_Name || "", Category: r.Category || "",
+            Delivery_Mode: r.Delivery_Mode || "", Duration_Hours: Number(r.Duration_Hours) || 0,
+          }));
+          setCourses(crs);
+          report.push(`${crs.length} courses loaded`);
+        } else report.push("No 'Courses' tab found");
+
+        const enrSheet = findSheet(wb, ["enrollments"]);
+        if (enrSheet) {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[enrSheet], { defval: "" });
+          const enrs = rows.filter((r) => r.Employee_ID && r.Course_ID).map((r, i) => ({
+            Enrollment_ID: r.Enrollment_ID || `ENR-${String(i + 1).padStart(4, "0")}`,
+            Employee_ID: String(r.Employee_ID).trim(), Course_ID: String(r.Course_ID).trim(),
+            Status: STATUSES.includes(r.Status) ? r.Status : "Enrolled",
+            Assigned_Date: toDateStr(r.Assigned_Date), Due_Date: toDateStr(r.Due_Date),
+            Completion_Date: toDateStr(r.Completion_Date),
+            Score: r.Score === "" || r.Score === undefined ? "" : Number(r.Score),
+          }));
+          setEnrollments(enrs);
+          report.push(`${enrs.length} enrollments loaded`);
+        } else report.push("No 'Enrollments' tab found (that's fine — start fresh)");
+
+        setUploadMsg({ type: "ok", text: report.join(" · ") });
+      } catch (err) {
+        setUploadMsg({ type: "error", text: "Couldn't read that file: " + err.message });
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  };
+
+  const [courseDraft, setCourseDraft] = useState(null);
+  const [assistantCourseId, setAssistantCourseId] = useState("");
+  const openCourseAssistant = (id) => { setAssistantCourseId(id); setTab("assistant"); };
+  const [homeSearch, setHomeSearch] = useState("");
+  const [coursesGallerySearch, setCoursesGallerySearch] = useState("");
+  const [catalogSearch, setCatalogSearch] = useState("");
+  const [assignEmpSearch, setAssignEmpSearch] = useState("");
+  const [assignCourseSearch, setAssignCourseSearch] = useState("");
+  const [complianceSearch, setComplianceSearch] = useState("");
+  const saveCourse = (course) => {
+    setCourses((prev) => {
+      const exists = prev.some((c) => c.Course_ID === course.Course_ID);
+      return exists ? prev.map((c) => (c.Course_ID === course.Course_ID ? course : c)) : [...prev, course];
+    });
+    setCourseDraft(null);
+  };
+  const deleteCourse = (id) => {
+    setCourses((prev) => prev.filter((c) => c.Course_ID !== id));
+    setEnrollments((prev) => prev.filter((e) => e.Course_ID !== id));
+  };
+
+  const departments = useMemo(() => [...new Set(employees.map((e) => e.Department).filter(Boolean))].sort(), [employees]);
+  const activeEmployees = useMemo(() => employees.filter((e) => e.Status === "Active"), [employees]);
+
+  const [assignMode, setAssignMode] = useState("individual");
+  const [assignDept, setAssignDept] = useState("");
+  const [assignEmpIds, setAssignEmpIds] = useState([]);
+  const [assignCourseIds, setAssignCourseIds] = useState([]);
+  const [assignDue, setAssignDue] = useState("");
+  const [assignResult, setAssignResult] = useState(null);
+
+  const doAssign = () => {
+    const targetEmpIds = assignMode === "department"
+      ? activeEmployees.filter((e) => e.Department === assignDept).map((e) => e.Employee_ID)
+      : assignEmpIds;
+
+    if (targetEmpIds.length === 0 || assignCourseIds.length === 0) {
+      setAssignResult({ type: "error", text: "Pick at least one employee and one course." });
+      return;
+    }
+
+    let added = 0, skipped = 0;
+    const newRows = [];
+    const existingPairs = new Set(enrollments.map((e) => `${e.Employee_ID}::${e.Course_ID}`));
+
+    targetEmpIds.forEach((empId) => {
+      assignCourseIds.forEach((crsId) => {
+        const key = `${empId}::${crsId}`;
+        if (existingPairs.has(key)) { skipped++; return; }
+        existingPairs.add(key);
+        newRows.push({
+          Enrollment_ID: "", Employee_ID: empId, Course_ID: crsId, Status: "Enrolled",
+          Assigned_Date: todayISO(), Due_Date: assignDue || "", Completion_Date: "", Score: "",
+        });
+        added++;
+      });
+    });
+
+    setEnrollments((prev) => {
+      let counter = prev.length;
+      const withIds = newRows.map((r) => { counter++; return { ...r, Enrollment_ID: `ENR-${String(counter).padStart(4, "0")}` }; });
+      return [...prev, ...withIds];
+    });
+
+    setAssignResult({ type: "ok", text: `${added} enrollment${added === 1 ? "" : "s"} created${skipped ? `, ${skipped} skipped (already enrolled)` : ""}.` });
+    setAssignEmpIds([]);
+    setAssignCourseIds([]);
+  };
+
+  const [enrFilterStatus, setEnrFilterStatus] = useState("All");
+  const [enrFilterDept, setEnrFilterDept] = useState("All");
+  const [enrSearch, setEnrSearch] = useState("");
+  const [editingCompletion, setEditingCompletion] = useState(null);
+
+  const empById = useMemo(() => Object.fromEntries(employees.map((e) => [e.Employee_ID, e])), [employees]);
+  const crsById = useMemo(() => Object.fromEntries(courses.map((c) => [c.Course_ID, c])), [courses]);
+
+  const getEffectiveStatus = (e) => {
+    if (e.Status === "Completed") return "Completed";
+    if (e.Due_Date && e.Due_Date < todayISO()) return "Overdue";
+    return e.Status;
+  };
+
+  const enrichedEnrollments = useMemo(() => enrollments.map((e) => ({
+    ...e, _emp: empById[e.Employee_ID], _crs: crsById[e.Course_ID], _effStatus: getEffectiveStatus(e),
+  })), [enrollments, empById, crsById]);
+
+  const filteredEnrollments = useMemo(() => enrichedEnrollments.filter((e) => {
+    if (enrFilterStatus !== "All" && e._effStatus !== enrFilterStatus) return false;
+    if (enrFilterDept !== "All" && e._emp?.Department !== enrFilterDept) return false;
+    if (enrSearch) {
+      const q = enrSearch.toLowerCase();
+      const hay = `${e._emp?.Name || ""} ${e._crs?.Course_Name || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }), [enrichedEnrollments, enrFilterStatus, enrFilterDept, enrSearch]);
+
+  const setEnrollmentStatus = (id, status) => {
+    setEnrollments((prev) => prev.map((e) => (e.Enrollment_ID === id ? { ...e, Status: status } : e)));
+    if (status === "Completed") setEditingCompletion(id);
+  };
+
+  const saveCompletion = (id, date, score) => {
+    setEnrollments((prev) => prev.map((e) => e.Enrollment_ID === id
+      ? { ...e, Status: "Completed", Completion_Date: date, Score: score === "" ? "" : Number(score) }
+      : e));
+    setEditingCompletion(null);
+  };
+
+  const [complianceCourseId, setComplianceCourseId] = useState("");
+  const [complianceDept, setComplianceDept] = useState("All");
+
+  const complianceRows = useMemo(() => {
+    if (!complianceCourseId) return [];
+    return activeEmployees
+      .filter((e) => complianceDept === "All" || e.Department === complianceDept)
+      .map((e) => {
+        const enr = enrollments.find((x) => x.Employee_ID === e.Employee_ID && x.Course_ID === complianceCourseId);
+        return { emp: e, status: enr ? getEffectiveStatus(enr) : "Not Assigned", enr };
+      })
+      .sort((a, b) => (a.status === b.status ? a.emp.Name.localeCompare(b.emp.Name) : a.status.localeCompare(b.status)));
+  }, [complianceCourseId, complianceDept, activeEmployees, enrollments]);
+
+  const complianceSummary = useMemo(() => {
+    const total = complianceRows.length;
+    const completed = complianceRows.filter((r) => r.status === "Completed").length;
+    return { total, completed, pct: total ? Math.round((completed / total) * 100) : 0 };
+  }, [complianceRows]);
+
+  const exportEnrollments = () => {
+    const rows = enrollments.map((e) => ({
+      Enrollment_ID: e.Enrollment_ID, Employee_ID: e.Employee_ID, Employee_Name: empById[e.Employee_ID]?.Name || "",
+      Department: empById[e.Employee_ID]?.Department || "", Course_ID: e.Course_ID, Course_Name: crsById[e.Course_ID]?.Course_Name || "",
+      Status: e.Status, Assigned_Date: e.Assigned_Date, Due_Date: e.Due_Date, Completion_Date: e.Completion_Date, Score: e.Score,
+    }));
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.json_to_sheet(rows);
+    XLSX.utils.book_append_sheet(wb, ws, "Enrollments");
+    const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+    const blob = new Blob([out], { type: "application/octet-stream" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `Enrollments_Export_${todayISO()}.xlsx`; a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const dataLoaded = employees.length > 0 || courses.length > 0;
+
+  if (!hydrated) {
+    return (
+      <div className="h-full w-full flex items-center justify-center" style={{ background: "#F5F6F8", minHeight: "700px" }}>
+        <div className="flex items-center gap-2 text-sm text-[#6B7387]"><Icon name="loader" size={16} /> Loading…</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-full w-full flex" style={{ background: "#F5F6F8", minHeight: "700px" }}>
+      <aside style={{ background: "#101B34", width: "230px", flexShrink: 0 }} className="flex flex-col text-white">
+        <div className="px-5 pt-6 pb-4">
+          <div className="flex items-center gap-2">
+            <div style={{ background: "#E2A63B" }} className="w-8 h-8 rounded-md flex items-center justify-center font-bold text-[#101B34]">N</div>
+            <div>
+              <div className="font-semibold text-sm tracking-wide">Northbridge</div>
+              <div className="text-[11px] text-white/50 -mt-0.5">Learning Console</div>
+            </div>
+          </div>
+        </div>
+        <div className="px-5 mb-3">
+          <div className="relative h-[2px] w-full" style={{ background: "linear-gradient(90deg, transparent, #E2A63B55, transparent)" }}>
+            {[0, 1, 2].map((i) => <div key={i} style={{ left: `${20 + i * 30}%`, background: "#E2A63B" }} className="absolute -top-[2px] w-[6px] h-[6px] rounded-full" />)}
+          </div>
+        </div>
+        <nav className="flex-1 px-3 space-y-1">
+          {NAV.map((n) => {
+            const active = tab === n.id;
+            return (
+              <button key={n.id} onClick={() => setTab(n.id)} className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-colors"
+                style={{ background: active ? "#1C2B4D" : "transparent", color: active ? "#fff" : "#B8C0D4", fontWeight: active ? 600 : 500 }}>
+                <Icon name={n.icon} size={16} />
+                {n.label}
+                {active && <Icon name="chevron-right" size={14} className="ml-auto opacity-60" />}
+              </button>
+            );
+          })}
+        </nav>
+        <div className="px-5 py-4 text-[11px] text-white/40 border-t border-white/10">
+          {employees.length} employees · {courses.length} courses<br />
+          {enrollments.length} enrollments
+        </div>
+      </aside>
+
+      <main className="flex-1 flex flex-col min-w-0">
+        <header className="flex items-center justify-between px-8 py-5 bg-white border-b border-[#E4E7ED]">
+          <h1 className="text-lg font-bold text-[#101B34]">{NAV.find((n) => n.id === tab)?.label}</h1>
+          <button onClick={exportEnrollments} disabled={enrollments.length === 0}
+            className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white disabled:opacity-40" style={{ background: "#101B34" }}>
+            <Icon name="download" size={15} /> Export Enrollments
+          </button>
+        </header>
+
+        <div className="flex-1 overflow-auto p-8">
+          {tab === "home" && (
+            <div>
+              <p className="text-sm text-[#6B7387] mb-4">Pick where you'd like to go.</p>
+              <div className="relative mb-6 w-72">
+                <Icon name="search" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7387]" />
+                <input value={homeSearch} onChange={(e) => setHomeSearch(e.target.value)} placeholder="Search pages…" className="pl-8 pr-3 py-2 border border-[#E4E7ED] rounded-lg text-sm w-full" />
+              </div>
+              <div className="grid grid-cols-3 gap-5 max-w-4xl">
+                {HOME_CARDS.filter((c) => `${c.label} ${c.description}`.toLowerCase().includes(homeSearch.toLowerCase())).map((c) => (
+                  <button
+                    key={c.id}
+                    onClick={() => setTab(c.id)}
+                    className="text-left bg-white rounded-xl border border-[#E4E7ED] p-6 hover:shadow-md hover:-translate-y-0.5 transition-all"
+                  >
+                    <div className="w-11 h-11 rounded-lg flex items-center justify-center mb-4" style={{ background: "#101B34" }}>
+                      <Icon name={c.icon} size={20} className="text-white" />
+                    </div>
+                    <div className="font-semibold text-[#101B34] mb-1">{c.label}</div>
+                    <div className="text-xs text-[#6B7387] leading-relaxed">{c.description}</div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {tab === "upload" && (
+            <div className="max-w-2xl">
+              <div className="bg-white rounded-xl border border-[#E4E7ED] p-8 text-center">
+                <Icon name="file-spreadsheet" size={36} className="mx-auto mb-3" style={{ color: "#E2A63B" }} />
+                <h2 className="font-semibold text-[#101B34] mb-1">Upload Core Admin workbook</h2>
+                <p className="text-sm text-[#6B7387] mb-5">Expects tabs named <b>Employees</b>, <b>Courses</b>, and optionally <b>Enrollments</b>.</p>
+                <input ref={fileRef} type="file" accept=".xlsx,.xls" className="hidden" onChange={handleFile} />
+                <button onClick={() => fileRef.current.click()} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white" style={{ background: "#101B34" }}>
+                  <Icon name="upload" size={15} /> Choose file
+                </button>
+                {usedDefaultData && !uploadMsg && (
+                  <div className="mt-5 text-sm rounded-lg px-4 py-3 text-left" style={{ background: "#EEF1F6", color: "#4A5568" }}>
+                    Showing the built-in Northbridge sample dataset. Upload a workbook to replace it with your own.
+                  </div>
+                )}
+                {loadedFromStorage && !uploadMsg && (
+                  <div className="mt-5 text-sm rounded-lg px-4 py-3 text-left" style={{ background: "#EEF1F6", color: "#4A5568" }}>
+                    Picked up where you left off — data from your last session is loaded below. Upload a new file to replace it.
+                  </div>
+                )}
+                {uploadMsg && (
+                  <div className="mt-5 text-sm rounded-lg px-4 py-3 text-left" style={{ background: uploadMsg.type === "ok" ? "#E3F5EC" : "#FBEAEA", color: uploadMsg.type === "ok" ? "#15794F" : "#B33A3A" }}>
+                    {uploadMsg.text}
+                  </div>
+                )}
+                {dataLoaded && (
+                  <button onClick={clearStoredData} className="mt-4 text-xs font-semibold text-[#6B7387] hover:text-[#B33A3A]">Clear all data and start fresh</button>
+                )}
+              </div>
+              {dataLoaded && (
+                <div className="grid grid-cols-3 gap-4 mt-6">
+                  {[["Employees", employees.length], ["Courses", courses.length], ["Enrollments", enrollments.length]].map(([label, n]) => (
+                    <div key={label} className="bg-white rounded-xl border border-[#E4E7ED] p-4 text-center">
+                      <div className="text-2xl font-bold text-[#101B34]">{n}</div>
+                      <div className="text-xs text-[#6B7387] mt-1">{label}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {tab === "employees" && <EmployeesTable employees={employees} enrollments={enrollments} />}
+
+          {tab === "courses" && (
+            <div>
+              <p className="text-sm text-[#6B7387] mb-4">Click into any course to get an AI overview and ask questions about it.</p>
+              {courses.length === 0 ? (
+                <div className="text-center text-[#6B7387] py-16 bg-white rounded-xl border border-[#E4E7ED]">
+                  <Icon name="grid" size={28} className="mx-auto mb-2 opacity-40" />
+                  No courses yet — upload a workbook or add one in the Course Catalog.
+                </div>
+              ) : (
+                <React.Fragment>
+                  <div className="relative mb-5 w-72">
+                    <Icon name="search" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7387]" />
+                    <input value={coursesGallerySearch} onChange={(e) => setCoursesGallerySearch(e.target.value)} placeholder="Search courses…" className="pl-8 pr-3 py-2 border border-[#E4E7ED] rounded-lg text-sm w-full" />
+                  </div>
+                  <div className="grid grid-cols-3 gap-4">
+                    {courses
+                      .filter((c) => `${c.Course_Name} ${c.Category} ${c.Delivery_Mode}`.toLowerCase().includes(coursesGallerySearch.toLowerCase()))
+                      .map((c) => (
+                        <button
+                          key={c.Course_ID}
+                          onClick={() => openCourseAssistant(c.Course_ID)}
+                          className="text-left bg-white rounded-xl border border-[#E4E7ED] p-5 hover:shadow-md hover:-translate-y-0.5 transition-all"
+                        >
+                          <div className="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style={{ background: "#EEF1F6" }}>
+                            <Icon name="book" size={16} style={{ color: "#101B34" }} />
+                          </div>
+                          <div className="font-semibold text-[#101B34] text-sm mb-1 leading-snug">{c.Course_Name}</div>
+                          <div className="text-xs text-[#6B7387]">{c.Category} · {c.Delivery_Mode} · {c.Duration_Hours}h</div>
+                        </button>
+                      ))}
+                  </div>
+                </React.Fragment>
+              )}
+            </div>
+          )}
+
+          {tab === "catalog" && (
+            <div>
+              <div className="flex justify-between items-center mb-4 gap-3">
+                <div className="relative w-72">
+                  <Icon name="search" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7387]" />
+                  <input value={catalogSearch} onChange={(e) => setCatalogSearch(e.target.value)} placeholder="Search courses…" className="pl-8 pr-3 py-2 border border-[#E4E7ED] rounded-lg text-sm w-full" />
+                </div>
+                <button onClick={() => setCourseDraft({ Course_ID: nextId(courses, "Course_ID", "CRS-", 3), Course_Name: "", Category: "", Delivery_Mode: DELIVERY_MODES[0], Duration_Hours: "" })}
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold text-white whitespace-nowrap" style={{ background: "#101B34" }}>
+                  <Icon name="plus" size={15} /> Add course
+                </button>
+              </div>
+              {(() => {
+                const filteredCourses = courses.filter((c) => `${c.Course_Name} ${c.Category} ${c.Delivery_Mode} ${c.Course_ID}`.toLowerCase().includes(catalogSearch.toLowerCase()));
+                return (
+                  <div className="bg-white rounded-xl border border-[#E4E7ED] overflow-hidden">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="text-left text-[11px] uppercase tracking-wide text-[#6B7387] border-b border-[#E4E7ED]">
+                          <th className="px-4 py-3">ID</th><th className="px-4 py-3">Course name</th><th className="px-4 py-3">Category</th>
+                          <th className="px-4 py-3">Delivery</th><th className="px-4 py-3">Hours</th><th className="px-4 py-3"></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filteredCourses.map((c) => (
+                          <tr key={c.Course_ID} className="border-b border-[#F0F1F4] last:border-0 hover:bg-[#FAFBFC]">
+                            <td className="px-4 py-2.5 text-[#6B7387] font-mono text-xs">{c.Course_ID}</td>
+                            <td className="px-4 py-2.5 font-medium text-[#101B34]">{c.Course_Name}</td>
+                            <td className="px-4 py-2.5 text-[#4A5568]">{c.Category}</td>
+                            <td className="px-4 py-2.5 text-[#4A5568]">{c.Delivery_Mode}</td>
+                            <td className="px-4 py-2.5 text-[#4A5568]">{c.Duration_Hours}</td>
+                            <td className="px-4 py-2.5 text-right">
+                              <button onClick={() => setCourseDraft(c)} className="text-[#6B7387] hover:text-[#101B34] mr-2"><Icon name="pencil" size={15} /></button>
+                              <button onClick={() => deleteCourse(c.Course_ID)} className="text-[#6B7387] hover:text-[#B33A3A]"><Icon name="trash" size={15} /></button>
+                            </td>
+                          </tr>
+                        ))}
+                        {filteredCourses.length === 0 && <tr><td colSpan={6} className="px-4 py-10 text-center text-[#6B7387]">{courses.length === 0 ? "No courses yet. Upload a workbook or add one manually." : "No courses match your search."}</td></tr>}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              })()}
+              {courseDraft && <CourseModal draft={courseDraft} onCancel={() => setCourseDraft(null)} onSave={saveCourse} />}
+            </div>
+          )}
+
+          {tab === "assign" && (
+            <div className="max-w-4xl grid grid-cols-2 gap-6">
+              <div className="bg-white rounded-xl border border-[#E4E7ED] p-5">
+                <h3 className="font-semibold text-[#101B34] mb-3 text-sm">1. Who</h3>
+                <div className="flex gap-2 mb-4">
+                  {["individual", "department"].map((m) => (
+                    <button key={m} onClick={() => setAssignMode(m)} className="px-3 py-1.5 rounded-lg text-xs font-semibold capitalize"
+                      style={{ background: assignMode === m ? "#101B34" : "#F0F1F4", color: assignMode === m ? "#fff" : "#4A5568" }}>
+                      {m === "individual" ? "Individual employees" : "Whole department"}
+                    </button>
+                  ))}
+                </div>
+                {assignMode === "department" ? (
+                  <select value={assignDept} onChange={(e) => setAssignDept(e.target.value)} className="w-full border border-[#E4E7ED] rounded-lg px-3 py-2 text-sm">
+                    <option value="">Select department…</option>
+                    {departments.map((d) => <option key={d} value={d}>{d} ({activeEmployees.filter((e) => e.Department === d).length})</option>)}
+                  </select>
+                ) : (
+                  <React.Fragment>
+                    <div className="relative mb-3">
+                      <Icon name="search" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7387]" />
+                      <input value={assignEmpSearch} onChange={(e) => setAssignEmpSearch(e.target.value)} placeholder="Search employees…" className="pl-8 pr-3 py-2 border border-[#E4E7ED] rounded-lg text-sm w-full" />
+                    </div>
+                    <div className="max-h-72 overflow-auto border border-[#E4E7ED] rounded-lg divide-y divide-[#F0F1F4]">
+                      {activeEmployees
+                        .filter((e) => `${e.Name} ${e.Department}`.toLowerCase().includes(assignEmpSearch.toLowerCase()))
+                        .map((e) => (
+                          <label key={e.Employee_ID} className="flex items-center gap-2.5 px-3 py-2 text-sm hover:bg-[#FAFBFC] cursor-pointer">
+                            <input type="checkbox" checked={assignEmpIds.includes(e.Employee_ID)}
+                              onChange={(ev) => setAssignEmpIds((prev) => (ev.target.checked ? [...prev, e.Employee_ID] : prev.filter((id) => id !== e.Employee_ID)))} />
+                            <span className="font-medium text-[#101B34]">{e.Name}</span>
+                            <span className="text-[#6B7387] text-xs ml-auto">{e.Department}</span>
+                          </label>
+                        ))}
+                      {activeEmployees.length === 0 && <div className="px-3 py-6 text-center text-[#6B7387] text-sm">Upload employees first.</div>}
+                    </div>
+                  </React.Fragment>
+                )}
+              </div>
+
+              <div className="bg-white rounded-xl border border-[#E4E7ED] p-5">
+                <h3 className="font-semibold text-[#101B34] mb-3 text-sm">2. Which course(s)</h3>
+                <div className="relative mb-3">
+                  <Icon name="search" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7387]" />
+                  <input value={assignCourseSearch} onChange={(e) => setAssignCourseSearch(e.target.value)} placeholder="Search courses…" className="pl-8 pr-3 py-2 border border-[#E4E7ED] rounded-lg text-sm w-full" />
+                </div>
+                <div className="max-h-72 overflow-auto border border-[#E4E7ED] rounded-lg divide-y divide-[#F0F1F4] mb-4">
+                  {courses
+                    .filter((c) => `${c.Course_Name} ${c.Category}`.toLowerCase().includes(assignCourseSearch.toLowerCase()))
+                    .map((c) => (
+                      <label key={c.Course_ID} className="flex items-center gap-2.5 px-3 py-2 text-sm hover:bg-[#FAFBFC] cursor-pointer">
+                        <input type="checkbox" checked={assignCourseIds.includes(c.Course_ID)}
+                          onChange={(ev) => setAssignCourseIds((prev) => (ev.target.checked ? [...prev, c.Course_ID] : prev.filter((id) => id !== c.Course_ID)))} />
+                        <span className="font-medium text-[#101B34]">{c.Course_Name}</span>
+                        <span className="text-[#6B7387] text-xs ml-auto">{c.Category}</span>
+                      </label>
+                    ))}
+                  {courses.length === 0 && <div className="px-3 py-6 text-center text-[#6B7387] text-sm">Upload or add courses first.</div>}
+                </div>
+                <label className="text-xs font-semibold text-[#6B7387] uppercase tracking-wide">Due date (optional)</label>
+                <input type="date" value={assignDue} onChange={(e) => setAssignDue(e.target.value)} className="w-full border border-[#E4E7ED] rounded-lg px-3 py-2 text-sm mt-1 mb-4" />
+                <button onClick={doAssign} className="w-full py-2.5 rounded-lg text-sm font-semibold" style={{ background: "#E2A63B", color: "#101B34" }}>Assign training</button>
+                {assignResult && (
+                  <div className="mt-3 text-sm rounded-lg px-3 py-2" style={{ background: assignResult.type === "ok" ? "#E3F5EC" : "#FBEAEA", color: assignResult.type === "ok" ? "#15794F" : "#B33A3A" }}>
+                    {assignResult.text}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {tab === "enrollments" && (
+            <div>
+              <div className="flex flex-wrap gap-3 mb-4 items-center">
+                <div className="relative">
+                  <Icon name="search" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7387]" />
+                  <input value={enrSearch} onChange={(e) => setEnrSearch(e.target.value)} placeholder="Search employee or course…" className="pl-8 pr-3 py-2 border border-[#E4E7ED] rounded-lg text-sm w-64" />
+                </div>
+                <select value={enrFilterStatus} onChange={(e) => setEnrFilterStatus(e.target.value)} className="border border-[#E4E7ED] rounded-lg px-3 py-2 text-sm">
+                  <option>All</option>
+                  {STATUSES.map((s) => <option key={s}>{s}</option>)}
+                </select>
+                <select value={enrFilterDept} onChange={(e) => setEnrFilterDept(e.target.value)} className="border border-[#E4E7ED] rounded-lg px-3 py-2 text-sm">
+                  <option>All</option>
+                  {departments.map((d) => <option key={d}>{d}</option>)}
+                </select>
+                <span className="text-xs text-[#6B7387] ml-auto">{filteredEnrollments.length} of {enrollments.length}</span>
+              </div>
+
+              <div className="bg-white rounded-xl border border-[#E4E7ED] overflow-hidden">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="text-left text-[11px] uppercase tracking-wide text-[#6B7387] border-b border-[#E4E7ED]">
+                      <th className="px-4 py-3">Employee</th><th className="px-4 py-3">Department</th><th className="px-4 py-3">Course</th>
+                      <th className="px-4 py-3">Status</th><th className="px-4 py-3">Due</th><th className="px-4 py-3">Completed</th>
+                      <th className="px-4 py-3">Score</th><th className="px-4 py-3"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredEnrollments.map((e) => (
+                      <Fragment key={e.Enrollment_ID}>
+                        <tr className="border-b border-[#F0F1F4] last:border-0 hover:bg-[#FAFBFC]">
+                          <td className="px-4 py-2.5 font-medium text-[#101B34]">{e._emp?.Name || e.Employee_ID}</td>
+                          <td className="px-4 py-2.5 text-[#6B7387]">{e._emp?.Department}</td>
+                          <td className="px-4 py-2.5 text-[#4A5568]">{e._crs?.Course_Name || e.Course_ID}</td>
+                          <td className="px-4 py-2.5">
+                            <div className="flex items-center gap-2">
+                              <select value={e.Status} onChange={(ev) => setEnrollmentStatus(e.Enrollment_ID, ev.target.value)} className="text-xs font-semibold rounded-full border-0 px-2 py-1" style={{ background: "#F0F1F4" }}>
+                                {STATUSES.map((s) => <option key={s}>{s}</option>)}
+                              </select>
+                              {e._effStatus === "Overdue" && e.Status !== "Overdue" && <span className="text-[10px] font-bold uppercase tracking-wide" style={{ color: "#B33A3A" }}>overdue</span>}
+                            </div>
+                          </td>
+                          <td className="px-4 py-2.5 text-xs" style={{ color: e._effStatus === "Overdue" ? "#B33A3A" : "#6B7387", fontWeight: e._effStatus === "Overdue" ? 700 : 400 }}>{e.Due_Date || "—"}</td>
+                          <td className="px-4 py-2.5 text-[#6B7387] text-xs">{e.Completion_Date || "—"}</td>
+                          <td className="px-4 py-2.5 text-[#6B7387] text-xs">{e.Score !== "" ? e.Score : "—"}</td>
+                          <td className="px-4 py-2.5 text-right">
+                            {e.Status === "Completed" && <button onClick={() => setEditingCompletion(e.Enrollment_ID)} className="text-[#6B7387] hover:text-[#101B34]"><Icon name="pencil" size={14} /></button>}
+                          </td>
+                        </tr>
+                        {editingCompletion === e.Enrollment_ID && (
+                          <tr className="bg-[#FAFBFC]">
+                            <td colSpan={8} className="px-4 py-3">
+                              <CompletionEditor initialDate={e.Completion_Date || todayISO()} initialScore={e.Score} onCancel={() => setEditingCompletion(null)} onSave={(date, score) => saveCompletion(e.Enrollment_ID, date, score)} />
+                            </td>
+                          </tr>
+                        )}
+                      </Fragment>
+                    ))}
+                    {filteredEnrollments.length === 0 && <tr><td colSpan={8} className="px-4 py-10 text-center text-[#6B7387]">No enrollments match. Try assigning some training.</td></tr>}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {tab === "compliance" && (
+            <div>
+              <div className="flex flex-wrap gap-3 mb-5 items-center bg-white rounded-xl border border-[#E4E7ED] p-4">
+                <div>
+                  <label className="text-xs font-semibold text-[#6B7387] uppercase tracking-wide block mb-1">Required training</label>
+                  <select value={complianceCourseId} onChange={(e) => setComplianceCourseId(e.target.value)} className="border border-[#E4E7ED] rounded-lg px-3 py-2 text-sm w-72">
+                    <option value="">Select a course…</option>
+                    {courses.map((c) => <option key={c.Course_ID} value={c.Course_ID}>{c.Course_Name}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-[#6B7387] uppercase tracking-wide block mb-1">Department</label>
+                  <select value={complianceDept} onChange={(e) => setComplianceDept(e.target.value)} className="border border-[#E4E7ED] rounded-lg px-3 py-2 text-sm">
+                    <option>All</option>
+                    {departments.map((d) => <option key={d}>{d}</option>)}
+                  </select>
+                </div>
+                {complianceCourseId && (
+                  <div className="ml-auto flex items-center gap-4">
+                    <div className="text-right">
+                      <div className="text-2xl font-bold text-[#101B34]">{complianceSummary.pct}%</div>
+                      <div className="text-[11px] text-[#6B7387]">{complianceSummary.completed} / {complianceSummary.total} complete</div>
+                    </div>
+                    <div className="w-24 h-2 rounded-full bg-[#F0F1F4] overflow-hidden">
+                      <div className="h-full" style={{ width: `${complianceSummary.pct}%`, background: "#15794F" }} />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {complianceCourseId ? (
+                <div className="bg-white rounded-xl border border-[#E4E7ED] overflow-hidden">
+                  <div className="p-4 border-b border-[#E4E7ED]">
+                    <div className="relative w-72">
+                      <Icon name="search" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7387]" />
+                      <input value={complianceSearch} onChange={(e) => setComplianceSearch(e.target.value)} placeholder="Search employees…" className="pl-8 pr-3 py-2 border border-[#E4E7ED] rounded-lg text-sm w-full" />
+                    </div>
+                  </div>
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="text-left text-[11px] uppercase tracking-wide text-[#6B7387] border-b border-[#E4E7ED]">
+                        <th className="px-4 py-3">Employee</th><th className="px-4 py-3">Department</th><th className="px-4 py-3">Job title</th><th className="px-4 py-3">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {complianceRows
+                        .filter((r) => `${r.emp.Name} ${r.emp.Department} ${r.emp.Job_Title}`.toLowerCase().includes(complianceSearch.toLowerCase()))
+                        .map((r) => (
+                        <tr key={r.emp.Employee_ID} className="border-b border-[#F0F1F4] last:border-0 hover:bg-[#FAFBFC]">
+                          <td className="px-4 py-2.5 font-medium text-[#101B34]">{r.emp.Name}</td>
+                          <td className="px-4 py-2.5 text-[#6B7387]">{r.emp.Department}</td>
+                          <td className="px-4 py-2.5 text-[#6B7387]">{r.emp.Job_Title}</td>
+                          <td className="px-4 py-2.5"><StatusBadge status={r.status} /></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div className="text-center text-[#6B7387] py-16 bg-white rounded-xl border border-[#E4E7ED]">
+                  <Icon name="shield-check" size={28} className="mx-auto mb-2 opacity-40" />
+                  Pick a course above to see who has and hasn't completed it.
+                </div>
+              )}
+            </div>
+          )}
+
+          {tab === "assistant" && (
+            <CourseAssistant courses={courses} initialCourseId={assistantCourseId} onConsumeInitial={() => setAssistantCourseId("")} />
+          )}
+        </div>
+      </main>
+      <SiteHelper employees={employees} courses={courses} enrollments={enrollments} setTab={setTab} />
+    </div>
+  );
+}
+
+function EmployeesTable({ employees, enrollments }) {
+  const [q, setQ] = useState("");
+  const countFor = (id) => enrollments.filter((e) => e.Employee_ID === id).length;
+  const filtered = employees.filter((e) => `${e.Name} ${e.Department} ${e.Job_Title}`.toLowerCase().includes(q.toLowerCase()));
+  return (
+    <div>
+      <div className="relative mb-4 w-72">
+        <Icon name="search" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7387]" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search employees…" className="pl-8 pr-3 py-2 border border-[#E4E7ED] rounded-lg text-sm w-full" />
+      </div>
+      <div className="bg-white rounded-xl border border-[#E4E7ED] overflow-hidden">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-[11px] uppercase tracking-wide text-[#6B7387] border-b border-[#E4E7ED]">
+              <th className="px-4 py-3">Name</th><th className="px-4 py-3">Department</th><th className="px-4 py-3">Job title</th>
+              <th className="px-4 py-3">Status</th><th className="px-4 py-3">Enrollments</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map((e) => (
+              <tr key={e.Employee_ID} className="border-b border-[#F0F1F4] last:border-0 hover:bg-[#FAFBFC]">
+                <td className="px-4 py-2.5 font-medium text-[#101B34]">{e.Name}</td>
+                <td className="px-4 py-2.5 text-[#4A5568] flex items-center gap-1.5"><Icon name="building" size={13} className="text-[#B8C0D4]" />{e.Department}</td>
+                <td className="px-4 py-2.5 text-[#6B7387]">{e.Job_Title}</td>
+                <td className="px-4 py-2.5 text-[#6B7387]">{e.Status}</td>
+                <td className="px-4 py-2.5 text-[#6B7387]">{countFor(e.Employee_ID)}</td>
+              </tr>
+            ))}
+            {filtered.length === 0 && <tr><td colSpan={5} className="px-4 py-10 text-center text-[#6B7387]">No employees loaded yet — upload a workbook.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function CourseModal({ draft, onCancel, onSave }) {
+  const [form, setForm] = useState(draft);
+  const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+  return (
+    <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50" onClick={onCancel}>
+      <div className="bg-white rounded-xl p-6 w-96" onClick={(e) => e.stopPropagation()}>
+        <div className="flex justify-between items-center mb-4">
+          <h3 className="font-semibold text-[#101B34]">{draft.Course_Name ? "Edit course" : "New course"}</h3>
+          <button onClick={onCancel}><Icon name="x" size={18} className="text-[#6B7387]" /></button>
+        </div>
+        <div className="space-y-3">
+          <div>
+            <label className="text-xs font-semibold text-[#6B7387] uppercase tracking-wide">Course name</label>
+            <input value={form.Course_Name} onChange={(e) => set("Course_Name", e.target.value)} className="w-full border border-[#E4E7ED] rounded-lg px-3 py-2 text-sm mt-1" />
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-[#6B7387] uppercase tracking-wide">Category</label>
+            <input value={form.Category} onChange={(e) => set("Category", e.target.value)} className="w-full border border-[#E4E7ED] rounded-lg px-3 py-2 text-sm mt-1" />
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-[#6B7387] uppercase tracking-wide">Delivery mode</label>
+            <select value={form.Delivery_Mode} onChange={(e) => set("Delivery_Mode", e.target.value)} className="w-full border border-[#E4E7ED] rounded-lg px-3 py-2 text-sm mt-1">
+              {DELIVERY_MODES.map((m) => <option key={m}>{m}</option>)}
+            </select>
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-[#6B7387] uppercase tracking-wide">Duration (hours)</label>
+            <input type="number" step="0.5" value={form.Duration_Hours} onChange={(e) => set("Duration_Hours", e.target.value)} className="w-full border border-[#E4E7ED] rounded-lg px-3 py-2 text-sm mt-1" />
+          </div>
+        </div>
+        <button onClick={() => onSave({ ...form, Duration_Hours: Number(form.Duration_Hours) || 0 })} disabled={!form.Course_Name}
+          className="w-full mt-5 py-2.5 rounded-lg text-sm font-semibold text-white disabled:opacity-40" style={{ background: "#101B34" }}>
+          Save course
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function CompletionEditor({ initialDate, initialScore, onCancel, onSave }) {
+  const [date, setDate] = useState(initialDate);
+  const [score, setScore] = useState(initialScore === "" ? "" : String(initialScore));
+  return (
+    <div className="flex items-end gap-3">
+      <div>
+        <label className="text-xs font-semibold text-[#6B7387] uppercase tracking-wide block mb-1">Completion date</label>
+        <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="border border-[#E4E7ED] rounded-lg px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label className="text-xs font-semibold text-[#6B7387] uppercase tracking-wide block mb-1">Score (%)</label>
+        <input type="number" min="0" max="100" value={score} onChange={(e) => setScore(e.target.value)} className="border border-[#E4E7ED] rounded-lg px-3 py-2 text-sm w-28" />
+      </div>
+      <button onClick={() => onSave(date, score)} className="px-4 py-2 rounded-lg text-sm font-semibold text-white" style={{ background: "#15794F" }}>Save</button>
+      <button onClick={onCancel} className="px-4 py-2 rounded-lg text-sm font-semibold text-[#6B7387]">Cancel</button>
+    </div>
+  );
+}
+
+function CourseAssistant({ courses, initialCourseId, onConsumeInitial }) {
+  const [courseId, setCourseId] = useState(initialCourseId || "");
+  const [summary, setSummary] = useState("");
+  const [summaryLoading, setSummaryLoading] = useState(false);
+  const [summaryError, setSummaryError] = useState(null);
+  const [messages, setMessages] = useState([]);
+  const [input, setInput] = useState("");
+  const [chatLoading, setChatLoading] = useState(false);
+  const [chatError, setChatError] = useState(null);
+  const scrollRef = useRef(null);
+
+  const course = courses.find((c) => c.Course_ID === courseId);
+
+  const reset = () => { setSummary(""); setSummaryError(null); setMessages([]); setChatError(null); setInput(""); };
+  const selectCourse = (id) => { setCourseId(id); reset(); };
+
+  useEffect(() => {
+    if (initialCourseId) {
+      selectCourse(initialCourseId);
+      onConsumeInitial && onConsumeInitial();
+    }
+  }, [initialCourseId]);
+
+  const generateSummary = async () => {
+    if (!course) return;
+    setSummaryLoading(true); setSummaryError(null);
+    try {
+      const text = await callClaude({
+        messages: [{ role: "user", content: `You are a learning assistant inside a company LMS. An employee is about to take this course:
+
+Course name: ${course.Course_Name}
+Category: ${course.Category}
+Delivery mode: ${course.Delivery_Mode}
+Duration: ${course.Duration_Hours} hours
+
+In 4-6 plain, practical sentences, explain what this course most likely covers and why it matters for someone at work, based on its title and category. Do not use markdown headers or bullet lists — just clear prose. If the title doesn't give you enough to go on, be upfront that this is a general overview rather than the actual curriculum.` }],
+      });
+      setSummary(text);
+    } catch (err) { setSummaryError("Couldn't generate a summary right now — try again in a moment."); }
+    setSummaryLoading(false);
+  };
+
+  const sendQuestion = async () => {
+    const q = input.trim();
+    if (!q || !course) return;
+    const nextMessages = [...messages, { role: "user", content: q }];
+    setMessages(nextMessages); setInput(""); setChatLoading(true); setChatError(null);
+    try {
+      const reply = await callClaude({
+        system: `You are a helpful learning assistant for the course "${course.Course_Name}" (category: ${course.Category}, delivery mode: ${course.Delivery_Mode}, duration: ${course.Duration_Hours} hours) inside a company's LMS. Answer the employee's questions about this course topic clearly, practically, and in plain language. If asked something you can't actually know — like exact quiz content, internal policy specifics, or their personal enrollment record — say so honestly and suggest they check the course material or their manager, rather than guessing.`,
+        messages: nextMessages,
+      });
+      setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
+    } catch (err) { setChatError("Couldn't get a response — try again in a moment."); }
+    setChatLoading(false);
+    setTimeout(() => scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" }), 50);
+  };
+
+  return (
+    <div className="max-w-3xl">
+      <div className="bg-white rounded-xl border border-[#E4E7ED] p-5 mb-5">
+        <div className="flex items-end gap-3">
+          <div className="flex-1">
+            <label className="text-xs font-semibold text-[#6B7387] uppercase tracking-wide block mb-1">Course</label>
+            <select value={courseId} onChange={(e) => selectCourse(e.target.value)} className="w-full border border-[#E4E7ED] rounded-lg px-3 py-2 text-sm">
+              <option value="">Select a course…</option>
+              {courses.map((c) => <option key={c.Course_ID} value={c.Course_ID}>{c.Course_Name}</option>)}
+            </select>
+          </div>
+          {course && <button onClick={reset} title="Start over" className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#6B7387] hover:text-[#101B34]"><Icon name="rotate-ccw" size={13} /> Reset</button>}
+        </div>
+      </div>
+
+      {!course && (
+        <div className="text-center text-[#6B7387] py-16 bg-white rounded-xl border border-[#E4E7ED]">
+          <Icon name="sparkles" size={28} className="mx-auto mb-2 opacity-40" />
+          Pick a course to get an AI overview and ask questions about it.
+        </div>
+      )}
+
+      {course && (
+        <React.Fragment>
+          <div className="bg-white rounded-xl border border-[#E4E7ED] p-5 mb-5">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="font-semibold text-[#101B34] text-sm flex items-center gap-1.5"><Icon name="sparkles" size={14} style={{ color: "#E2A63B" }} /> What this course covers</h3>
+              {!summary && !summaryLoading && <button onClick={generateSummary} className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white" style={{ background: "#101B34" }}>Summarize</button>}
+            </div>
+            {summaryLoading && <div className="flex items-center gap-2 text-sm text-[#6B7387]"><Icon name="loader" size={14} /> Generating summary…</div>}
+            {summaryError && <div className="text-sm" style={{ color: "#B33A3A" }}>{summaryError}</div>}
+            {summary && <p className="text-sm text-[#4A5568] leading-relaxed">{summary}</p>}
+            {!summary && !summaryLoading && !summaryError && <p className="text-sm text-[#6B7387]">Get a plain-language overview of what this course covers.</p>}
+          </div>
+
+          <div className="bg-white rounded-xl border border-[#E4E7ED] flex flex-col" style={{ height: "420px" }}>
+            <div className="px-5 py-3 border-b border-[#E4E7ED] flex items-center gap-2">
+              <Icon name="bot" size={15} style={{ color: "#101B34" }} />
+              <h3 className="font-semibold text-[#101B34] text-sm">Ask about this course</h3>
+            </div>
+            <div ref={scrollRef} className="flex-1 overflow-auto px-5 py-4 space-y-3">
+              {messages.length === 0 && <p className="text-sm text-[#6B7387]">Ask anything about "{course.Course_Name}" — what it covers, how long it takes, or how it applies to your role.</p>}
+              {messages.map((m, i) => (
+                <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+                  <div className="max-w-[80%] rounded-xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap" style={{ background: m.role === "user" ? "#101B34" : "#F0F1F4", color: m.role === "user" ? "#fff" : "#101B34" }}>
+                    {m.content}
+                  </div>
+                </div>
+              ))}
+              {chatLoading && <div className="flex items-center gap-2 text-sm text-[#6B7387]"><Icon name="loader" size={14} /> Thinking…</div>}
+              {chatError && <div className="text-sm" style={{ color: "#B33A3A" }}>{chatError}</div>}
+            </div>
+            <div className="px-4 py-3 border-t border-[#E4E7ED] flex gap-2">
+              <input value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && !chatLoading && sendQuestion()}
+                placeholder="Ask a question about this course…" className="flex-1 border border-[#E4E7ED] rounded-lg px-3 py-2 text-sm" disabled={chatLoading} />
+              <button onClick={sendQuestion} disabled={chatLoading || !input.trim()} className="px-3.5 py-2 rounded-lg text-sm font-semibold text-white disabled:opacity-40" style={{ background: "#101B34" }}>
+                <Icon name="send" size={15} />
+              </button>
+            </div>
+          </div>
+        </React.Fragment>
+      )}
+    </div>
+  );
+}
+
+function SiteHelper({ employees, courses, enrollments, setTab }) {
+  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState([]);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const scrollRef = useRef(null);
+
+  const send = async () => {
+    const q = input.trim();
+    if (!q) return;
+    const next = [...messages, { role: "user", content: q }];
+    setMessages(next); setInput(""); setLoading(true); setError(null);
+    try {
+      const reply = await callClaude({
+        system: `You are the in-app help assistant for the "Northbridge Learning Console", an internal LMS tool. Help the user navigate and understand it. Here's what it does:
+
+- Data Upload: upload an Excel workbook with Employees, Courses, and/or Enrollments tabs to load data (or start from scratch and use the other tabs manually).
+- Employees: read-only list of everyone loaded from the workbook, searchable.
+- Course Catalog: add, edit, or delete courses (name, category, delivery mode, duration).
+- Assign Training: assign one or more courses to individual employees or a whole department at once, with an optional due date.
+- Enrollments: table of every enrollment; change status (Enrolled / In Progress / Completed / Overdue), and mark completions with a date and score. Anything past its due date and not completed is automatically shown as Overdue.
+- Compliance: pick a course to see which active employees have or haven't completed it, with a completion percentage.
+- Course Assistant: a separate AI tool (not you) that summarizes a specific course and answers questions about it.
+- The "Export Enrollments" button (top right, always visible) downloads a fresh Enrollments workbook for the Reporting team.
+
+Currently loaded: ${employees.length} employees, ${courses.length} courses, ${enrollments.length} enrollments.
+
+Answer clearly and concisely (2-4 sentences unless the person asks for more detail). If asked something outside this app's scope, you can still help briefly, but keep the focus on this tool.`,
+        messages: next,
+      });
+      setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
+    } catch (err) { setError("Couldn't get a response — try again in a moment."); }
+    setLoading(false);
+    setTimeout(() => scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" }), 50);
+  };
+
+  return (
+    <React.Fragment>
+      <button onClick={() => setOpen((o) => !o)} className="fixed bottom-6 right-6 w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-white z-50" style={{ background: "#101B34" }} title="Site help">
+        <Icon name={open ? "x" : "bot"} size={22} />
+      </button>
+      {open && (
+        <div className="fixed bottom-24 right-6 w-80 bg-white rounded-xl border border-[#E4E7ED] shadow-2xl flex flex-col z-50" style={{ height: 420 }}>
+          <div className="px-4 py-3 border-b border-[#E4E7ED] flex items-center gap-2" style={{ background: "#101B34" }}>
+            <Icon name="bot" size={16} className="text-white" />
+            <div className="text-sm font-semibold text-white">Site Helper</div>
+          </div>
+          <div ref={scrollRef} className="flex-1 overflow-auto px-4 py-3 space-y-2">
+            {messages.length === 0 && <p className="text-sm text-[#6B7387]">Ask me how to use the app — uploading data, assigning training, checking compliance, exporting reports, anything.</p>}
+            {messages.map((m, i) => (
+              <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+                <div className="max-w-[85%] rounded-lg px-3 py-2 text-sm whitespace-pre-wrap" style={{ background: m.role === "user" ? "#101B34" : "#F0F1F4", color: m.role === "user" ? "#fff" : "#101B34" }}>
+                  {m.content}
+                </div>
+              </div>
+            ))}
+            {loading && <div className="flex items-center gap-2 text-xs text-[#6B7387]"><Icon name="loader" size={12} /> Thinking…</div>}
+            {error && <div className="text-xs" style={{ color: "#B33A3A" }}>{error}</div>}
+          </div>
+          <div className="px-3 py-2.5 border-t border-[#E4E7ED] flex gap-2">
+            <input value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && !loading && send()}
+              placeholder="Ask a question…" className="flex-1 border border-[#E4E7ED] rounded-lg px-2.5 py-1.5 text-sm" disabled={loading} />
+            <button onClick={send} disabled={loading || !input.trim()} className="px-2.5 py-1.5 rounded-lg text-white disabled:opacity-40" style={{ background: "#101B34" }}>
+              <Icon name="send" size={14} />
+            </button>
+          </div>
+        </div>
+      )}
+    </React.Fragment>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
